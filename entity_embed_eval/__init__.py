@@ -25,6 +25,14 @@ from .verify_repair import (
     repair_output,
 )
 from .partner_adapter import FieldDiagnosticReport, PartnerSchemaAdapter
+from .crm_automation import (
+    ApprovalDecision,
+    ApprovalStatus,
+    CallInteraction,
+    CRMAutomationGate,
+    LeadProposal,
+    UrgencyLevel,
+)
 
 __all__ = [
     "Entity",
@@ -51,4 +59,10 @@ __all__ = [
     "repair_output",
     "FieldDiagnosticReport",
     "PartnerSchemaAdapter",
+    "ApprovalDecision",
+    "ApprovalStatus",
+    "CallInteraction",
+    "CRMAutomationGate",
+    "LeadProposal",
+    "UrgencyLevel",
 ]
