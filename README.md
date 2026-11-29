@@ -263,6 +263,55 @@ print(f"Adapted {len(entities)} canonical entities. First entity ID: {entities[0
 - Automatic schema inference across deeply nested arbitrary JSON structures without user-supplied field mappings.
 - Streaming real-time Kafka or CDC-based schema evolution tracking across multi-region distributed clusters.
 
+### GTM Automation & Human-in-the-Loop CRM Approval Gate
+
+The `crm_automation` module provides `CRMAutomationGate` for production GTM sales & marketing automations: lead routing with speed-to-lead SLA prioritization, human-in-the-loop (HITL) approval workflows before mutating customer records, stale interaction monitoring for unfulfilled commitments, and automated draft safety auditing.
+
+#### Features
+- **Speed-to-Lead Routing**: Evaluates incoming enterprise leads by revenue scale and buyer intent, routing to sales representatives based on available capacity and SLA urgency levels (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`).
+- **Human Approval Workflow**: All automated CRM mutations produce an immutable `LeadProposal` in `PENDING_APPROVAL` status with a secure single-use token. Operations are only finalized upon authorized human supervisor sign-off (`APPROVED` or `REJECTED`).
+- **Stale Interaction Detector**: Flags customer calls with unfulfilled commitments or action items exceeding an SLA window (default 48 hours).
+- **Draft Safety Verification**: Audits automated draft communications for unauthorized claims or policy violations prior to presentation for human review.
+
+#### Runnable Example
+
+```python
+from entity_embed_eval import CRMAutomationGate, ApprovalDecision, ApprovalStatus, CallInteraction
+
+gate = CRMAutomationGate()
+
+# 1. Evaluate and route lead with speed-to-lead urgency
+proposal = gate.evaluate_and_route_lead(
+    lead_data={"lead_id": "L-902", "company": "Acme Global", "annual_revenue": 200000.0, "intent_score": 0.88},
+    rep_capacity={"rep_alex": 3, "rep_jordan": 1}
+)
+print(f"Proposal: {proposal.lead_id} -> {proposal.target_rep} (Status: {proposal.status})")
+
+# 2. Human supervisor sign-off
+decision = ApprovalDecision(
+    token=proposal.approval_token,
+    approver_email="sales.lead@company.com",
+    decision=ApprovalStatus.APPROVED,
+    comments="Verified fit for enterprise discovery",
+)
+finalized = gate.submit_approval(decision)
+print(f"Finalized: {finalized.status} by {finalized.approver_email}")
+
+# 3. Detect stale customer commitments
+calls = [
+    CallInteraction(
+        call_id="C-1", lead_id="L-902", rep_id="rep_alex",
+        call_time="2026-11-20T10:00:00Z", action_items=["Send pricing proposal"],
+    )
+]
+stale = gate.detect_stale_interactions(calls, sla_hours=48.0)
+print(f"Stale calls needing follow-up: {len(stale)}")
+```
+
+#### What is Not Covered Yet
+- Direct two-way webhook dispatch to proprietary closed CRM APIs without intermediate OAuth authorization.
+- Real-time telephony audio transcription stream ingestion.
+
 ---
 
 ## 5. License
