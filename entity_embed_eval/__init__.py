@@ -33,6 +33,13 @@ from .crm_automation import (
     LeadProposal,
     UrgencyLevel,
 )
+from .learning_sandbox import (
+    AgentLearningEnvironment,
+    AgentStep,
+    AgentTrajectory,
+    GradingResult,
+    TaskDefinition,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -66,5 +73,10 @@ __all__ = [
     "CRMAutomationGate",
     "LeadProposal",
     "UrgencyLevel",
+    "TaskDefinition",
+    "AgentStep",
+    "AgentTrajectory",
+    "GradingResult",
+    "AgentLearningEnvironment",
     "cli_main",
 ]
