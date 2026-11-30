@@ -1,0 +1,5 @@
+[
+  {"entity_a": {"id": "p_game", "text": "144Hz monitor for competitive FPS gaming", "tags": ["gaming", "fps"]}, "entity_b": {"id": "ad_game", "text": "165Hz IPS gaming monitors 1ms response", "tags": ["gaming", "monitors"]}, "is_relevant": true, "category": "gaming"},
+  {"entity_a": {"id": "p_cloud", "text": "Migrating microservices cluster to Kubernetes CI/CD", "tags": ["devops", "kubernetes"]}, "entity_b": {"id": "ad_cloud", "text": "Enterprise managed Kubernetes platform canary", "tags": ["cloud", "kubernetes"]}, "is_relevant": true, "category": "tech"},
+  {"entity_a": {"id": "p_mismatch", "text": "Sourdough bread baking starter fermentation yeast", "tags": ["food", "baking"]}, "entity_b": {"id": "ad_mismatch", "text": "Zero-commission ETF index fund investing portfolio", "tags": ["finance", "investing"]}, "is_relevant": false, "category": "cross_domain"}
+]

@@ -13,11 +13,17 @@ dependencies = [
     "uvicorn>=0.23.0",
 ]
 
+[project.scripts]
+entity-embed-eval = "entity_embed_eval.cli:main"
+
 [project.optional-dependencies]
 test = [
     "pytest>=7.0.0",
     "httpx>=0.24.0",
 ]
+
+[tool.setuptools.packages.find]
+include = ["entity_embed_eval*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

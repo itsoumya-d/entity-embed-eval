@@ -33,6 +33,7 @@ from .crm_automation import (
     LeadProposal,
     UrgencyLevel,
 )
+from .cli import main as cli_main
 
 __all__ = [
     "Entity",
@@ -65,4 +66,5 @@ __all__ = [
     "CRMAutomationGate",
     "LeadProposal",
     "UrgencyLevel",
+    "cli_main",
 ]
