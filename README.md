@@ -314,6 +314,20 @@ print(f"Stale calls needing follow-up: {len(stale)}")
 
 ---
 
-## 5. License
+## 5. Use it from an agent
+
+```bash
+git clone https://github.com/itsoumya-d/entity-embed-eval.git
+cd entity-embed-eval
+pip install -e ".[test]"
+```
+
+Prompt to give your agent (Claude Code, Codex, Cursor):
+> "Run the `skills/entity-eval/SKILL.md` skill to extract calibrated embeddings, compare entity pairs, and verify payload compliance on our dataset."
+
+---
+
+## 6. License
 
 MIT
+
