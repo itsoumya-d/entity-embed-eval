@@ -40,6 +40,15 @@ from .learning_sandbox import (
     GradingResult,
     TaskDefinition,
 )
+from .support_telemetry import (
+    AgentLogEvent,
+    DeploymentHealthReport,
+    FollowTheSunHandoff,
+    IncidentSeverity,
+    SupportRegion,
+    SupportTelemetryMonitor,
+    TelemetryMonitoringError,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -78,5 +87,12 @@ __all__ = [
     "AgentTrajectory",
     "GradingResult",
     "AgentLearningEnvironment",
+    "AgentLogEvent",
+    "DeploymentHealthReport",
+    "FollowTheSunHandoff",
+    "IncidentSeverity",
+    "SupportRegion",
+    "SupportTelemetryMonitor",
+    "TelemetryMonitoringError",
     "cli_main",
 ]

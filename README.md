@@ -369,6 +369,32 @@ print(f"Composite Reward: {result.composite_reward}, Audit Hash: {result.audit_h
 
 ---
 
+### Follow-the-Sun Support Routing & Agent Telemetry Monitor
+
+The `support_telemetry` module provides `SupportTelemetryMonitor` for analyzing enterprise agent execution logs, latency SLOs (p95), and error metrics while orchestrating follow-the-sun regional handoffs (`APAC` -> `EMEA` -> `AMER`) and cross-team engineering escalations.
+
+#### Runnable Example
+
+```python
+from entity_embed_eval import AgentLogEvent, SupportTelemetryMonitor
+
+monitor = SupportTelemetryMonitor(p95_slo_ms=1500.0, sev1_error_rate=0.25)
+events = [
+    AgentLogEvent("e1", "prod-agent-01", "2026-12-01T05:10:00Z", 180.0, "ok"),
+    AgentLogEvent("e2", "prod-agent-01", "2026-12-01T05:11:00Z", 2100.0, "error", "TIMEOUT"),
+]
+
+report = monitor.analyze_deployment_logs("prod-agent-01", events)
+handoff = monitor.create_follow_the_sun_handoff("TKT-402", report, "2026-12-01T05:12:00Z")
+print(f"Region: {handoff.primary_region.value} -> {handoff.handoff_target_region.value} ({handoff.severity.value})")
+```
+
+#### What is Not Covered Yet
+- Live streaming log tailing from OpenTelemetry collectors or Datadog/ELK webhooks without batch ingestion.
+- Custom regional holiday calendar overrides beyond fixed UTC shift windows.
+
+---
+
 ## 5. Use it from an agent
 
 ```bash
