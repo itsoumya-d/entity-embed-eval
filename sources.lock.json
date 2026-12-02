@@ -1,0 +1,18 @@
+{
+  "sources": [
+    {
+      "country": "us",
+      "topic": "hipaa-privacy-rule",
+      "source_url": "https://www.hhs.gov/hipaa/for-professionals/privacy/index.html",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "country": "nz",
+      "topic": "privacy-act-2020",
+      "source_url": "https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS23223.html",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checked_on": "2026-12-01"
+    }
+  ]
+}
