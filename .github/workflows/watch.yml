@@ -1,0 +1,36 @@
+name: Daily Source Watch
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run daily compliance source check
+        run: python3 scripts/watch.py
+      - name: Commit watch diffs and open review issue on change
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -n "$(git status --porcelain watch/)" ]; then
+            CHANGED=$(git status --porcelain watch/ | awk '{print $2}' | paste -sd ", " -)
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add watch/
+            git commit -m "chore(watch): record upstream source change"
+            git push
+            gh issue create --title "Source changed: ${CHANGED}" --body "Daily source watch detected changes under \`watch/\` (${CHANGED}). Please review the diff and approve rule updates manually."
+          else
+            echo "No upstream source changes detected."
+          fi

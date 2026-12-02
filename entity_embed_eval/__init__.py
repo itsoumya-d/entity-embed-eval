@@ -49,6 +49,7 @@ from .support_telemetry import (
     SupportTelemetryMonitor,
     TelemetryMonitoringError,
 )
+from .watch import check_source_freshness, load_watch_settings
 from .cli import main as cli_main
 
 __all__ = [
@@ -94,5 +95,7 @@ __all__ = [
     "SupportRegion",
     "SupportTelemetryMonitor",
     "TelemetryMonitoringError",
+    "check_source_freshness",
     "cli_main",
+    "load_watch_settings",
 ]

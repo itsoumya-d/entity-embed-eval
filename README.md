@@ -408,6 +408,12 @@ Prompt to give your agent (Claude Code, Codex, Cursor):
 
 ---
 
+## How it stays current
+
+- **Watched sources:** `sources.lock.json` tracks official regulatory compliance references (`hipaa-privacy-rule`, `privacy-act-2020`) by country/topic.
+- **Schedule:** `.github/workflows/watch.yml` runs `python3 scripts/watch.py` daily at `06:00 UTC` (never failing CI if an upstream page is down or slow).
+- **Human-approved updates:** When stripped page text changes, the workflow commits dated diffs under `watch/` and opens a `Source changed:` issue so a human reviews and approves every rule update manually; at runtime, `check_source_freshness` warns if local rules predate `watch/latest.json`.
+
 ## 6. License
 
 MIT
