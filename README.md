@@ -444,6 +444,30 @@ print(len(outputs), metrics.p95_latency_ms, metrics.degraded)
 
 ---
 
+### Governed Tool-Calling Workflow Harness
+
+`entity_embed_eval.tool_workflow` adds `GovernedToolRunner`, `GovernedContext`, and `benchmark_tool_workflow` to enforce argument schemas, context scope checks, secret redaction, step budgets, and idempotent retries across multi-step tool workflows.
+
+Measured with `python3 -c "from entity_embed_eval import benchmark_tool_workflow; b, g = benchmark_tool_workflow(); print(b.pass_rate, g.pass_rate)"` on the fixed 12-case golden workflow suite:
+- Baseline unvalidated runner (`validate_schema=False, enforce_governance=False, max_retries=0`): **4/12 (`0.3333`)**.
+- Governed golden-path runner (`validate_schema=True, enforce_governance=True, max_retries=2`): **12/12 (`1.0000`, +0.6667)**.
+
+#### Runnable Example
+
+```python
+from entity_embed_eval import GovernedContext, GovernedToolRunner, ToolCallStep, ToolSpec
+
+runner = GovernedToolRunner([ToolSpec("lookup", "ctx:read", {"query": str}, lambda a, _c: {"entity": a["query"]})])
+res = runner.run([ToolCallStep("s1", "lookup", {"query": "sku-10"})], GovernedContext("svc-agent", ("ctx:read",)))
+print(res.succeeded, res.traces[0].output, res.audit_digest[:12])
+```
+
+#### What is Not Covered Yet
+- Asynchronous multi-agent DAG fan-out/join beyond sequential step chains.
+- Remote MCP transport retries or distributed state persistence across worker restarts.
+
+---
+
 ## 5. Use it from an agent
 
 ```bash
