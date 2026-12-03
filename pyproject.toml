@@ -23,7 +23,8 @@ test = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["entity_embed_eval*"]
+include = ["entity_embed_eval*", "integrations*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
