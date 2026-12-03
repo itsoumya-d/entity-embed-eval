@@ -25,6 +25,15 @@ from .verify_repair import (
     repair_output,
 )
 from .partner_adapter import FieldDiagnosticReport, PartnerSchemaAdapter
+from .queue_worker import (
+    BatchProcessResult,
+    CanaryVerdict,
+    DeadLetterRecord,
+    IngestionEvent,
+    PartitionedEventQueue,
+    QueueProcessingError,
+    evaluate_canary_slo,
+)
 from .crm_automation import (
     ApprovalDecision,
     ApprovalStatus,
@@ -107,6 +116,13 @@ __all__ = [
     "repair_output",
     "FieldDiagnosticReport",
     "PartnerSchemaAdapter",
+    "BatchProcessResult",
+    "CanaryVerdict",
+    "DeadLetterRecord",
+    "IngestionEvent",
+    "PartitionedEventQueue",
+    "QueueProcessingError",
+    "evaluate_canary_slo",
     "ApprovalDecision",
     "ApprovalStatus",
     "CallInteraction",

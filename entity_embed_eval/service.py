@@ -1,7 +1,8 @@
 """FastAPI service exposing entity embedding extraction and evaluation endpoints."""
 
 from typing import Any, Dict, List, Optional
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
 from .core import Entity, RepresentationEngine, cosine_similarity
@@ -12,6 +13,7 @@ from .evaluation import (
     get_default_benchmark_dataset,
 )
 from .partner_adapter import FieldDiagnosticReport, PartnerSchemaAdapter
+from .queue_worker import IngestionEvent, PartitionedEventQueue, QueueProcessingError, evaluate_canary_slo
 
 app = FastAPI(
     title="Entity Representation & Embedding Evaluation API",
@@ -140,4 +142,48 @@ def adapt_partner_records_endpoint(req: PartnerAdaptRequest):
         }
         for e in adapted
     ]
+
+
+event_queue = PartitionedEventQueue(max_retries=2)
+
+
+class EventItemPayload(BaseModel):
+    event_id: str
+    tenant_id: str
+    idempotency_key: str
+    payload: Dict[str, Any]
+
+
+class EventIngestRequest(BaseModel):
+    events: List[EventItemPayload]
+
+
+class CanarySLORequest(BaseModel):
+    latencies_ms: List[float]
+    error_count: int
+    total_requests: int
+
+
+@app.post("/events/ingest")
+def ingest_events_endpoint(req: EventIngestRequest):
+    try:
+        batch = [IngestionEvent(e.event_id, e.tenant_id, e.idempotency_key, e.payload) for e in req.events]
+        res = event_queue.ingest_and_process(batch, lambda ev: engine.embed(Entity(id=ev.event_id, text=str(ev.payload))))
+        return {"submitted": res.submitted, "processed": res.processed, "duplicate_skipped": res.duplicate_skipped, "dlq_count": res.dlq_count, "audit_digest": res.audit_digest}
+    except QueueProcessingError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/rollout/evaluate")
+def evaluate_rollout_endpoint(req: CanarySLORequest):
+    try:
+        verdict = evaluate_canary_slo(req.latencies_ms, req.error_count, req.total_requests)
+        return {"decision": verdict.decision, "p95_ms": verdict.p95_ms, "uptime_percent": verdict.uptime_percent, "reasons": list(verdict.reasons)}
+    except QueueProcessingError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/metrics", response_class=PlainTextResponse)
+def prometheus_metrics_endpoint():
+    return event_queue.render_prometheus_metrics()
 
