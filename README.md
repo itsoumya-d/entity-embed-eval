@@ -395,6 +395,30 @@ print(f"Region: {handoff.primary_region.value} -> {handoff.handoff_target_region
 
 ---
 
+### Model & Prompt Evaluation Gate Selector
+
+`entity_embed_eval.model_selector` benchmarks candidate models and prompt configurations (`CandidateSpec`) against an incumbent baseline on fixed offline golden suites (`RelevancePair` or `load_eval_suite`), promoting a candidate only when it clears `EvalGatePolicy` (`min_f1=0.70`, `min_precision=0.70`, `min_margin=0.05`) without precision regression. Measured on the 10-pair default benchmark dataset: uncalibrated baseline F1 **0.6154** (precision **0.5000**, margin **0.0038**) improves to **1.0000** F1 (precision **1.0000**, margin **0.6221**, lift **+0.3846**) with `calibrated-64d`.
+
+#### Runnable Example
+
+```python
+from entity_embed_eval import CandidateSpec, select_best_variant
+from entity_embed_eval.evaluation import get_default_benchmark_dataset
+
+decision = select_best_variant(
+    baseline=CandidateSpec("uncalibrated", calibrated=False),
+    candidates=[CandidateSpec("calibrated-64d", calibrated=True)],
+    pairs=get_default_benchmark_dataset(),
+)
+print(decision.winner, decision.promoted, decision.evaluations[0].f1_lift)
+```
+
+#### What is Not Covered Yet
+- Live remote LLM API judge loops or stochastic sampling (offline deterministic scoring only).
+- Cost-weighted Pareto tie-breaking across token pricing tiers.
+
+---
+
 ## 5. Use it from an agent
 
 ```bash

@@ -50,6 +50,14 @@ from .support_telemetry import (
     TelemetryMonitoringError,
 )
 from .watch import check_source_freshness, load_watch_settings
+from .model_selector import (
+    CandidateEvaluation,
+    CandidateSpec,
+    EvalGatePolicy,
+    SelectionDecision,
+    load_eval_suite,
+    select_best_variant,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -98,4 +106,10 @@ __all__ = [
     "check_source_freshness",
     "cli_main",
     "load_watch_settings",
+    "CandidateSpec",
+    "EvalGatePolicy",
+    "CandidateEvaluation",
+    "SelectionDecision",
+    "load_eval_suite",
+    "select_best_variant",
 ]
