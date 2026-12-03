@@ -1,0 +1,77 @@
+[
+  {
+    "survey_id": "pulse-q4-2026",
+    "country": "us",
+    "demographics": {"department": "platform", "region": "us-east"},
+    "respondent_count": 14,
+    "is_anonymized": true,
+    "average_scores": {"engagement": 4.4, "autonomy": 4.1},
+    "redaction_reason": "",
+    "themes": ["kubernetes", "kafka", "streaming", "reliability"]
+  },
+  {
+    "survey_id": "pulse-q4-2026",
+    "country": "in",
+    "demographics": {"department": "data-eng", "region": "in-blr"},
+    "respondent_count": 18,
+    "is_anonymized": true,
+    "average_scores": {"engagement": 4.2, "autonomy": 4.6},
+    "redaction_reason": "",
+    "themes": ["pipeline", "spark", "monitoring", "deployments"]
+  },
+  {
+    "survey_id": "pulse-q4-2026",
+    "country": "nz",
+    "demographics": {"department": "platform", "region": "nz-akl"},
+    "respondent_count": 9,
+    "is_anonymized": true,
+    "average_scores": {"engagement": 4.5, "autonomy": 4.3},
+    "redaction_reason": "",
+    "themes": ["cloud", "cluster", "microservices", "monitoring"]
+  },
+  {
+    "survey_id": "pulse-q4-2026",
+    "country": "in",
+    "demographics": {"department": "security", "region": "in-hyd"},
+    "respondent_count": 4,
+    "is_anonymized": true,
+    "average_scores": {},
+    "redaction_reason": "Cohort size 4 is below privacy threshold k=10 (IN)"
+  },
+  {
+    "survey_id": "pulse-q4-2026",
+    "country": "us",
+    "demographics": {"department": "finance", "region": "us-west"},
+    "respondent_count": 2,
+    "is_anonymized": true,
+    "average_scores": {},
+    "redaction_reason": "Cohort size 2 is below privacy threshold k=5 (US)"
+  },
+  {
+    "survey_id": "pulse-q4-2026",
+    "country": "us",
+    "demographics": {"department": "exec", "region": "us-hq"},
+    "respondent_count": 3,
+    "is_anonymized": false,
+    "average_scores": {"engagement": 3.1},
+    "redaction_reason": ""
+  },
+  {
+    "survey_id": "pulse-q4-2026",
+    "country": "in",
+    "demographics": {"department": "ml-ops", "region": "in-pune"},
+    "respondent_count": 6,
+    "is_anonymized": true,
+    "average_scores": {"engagement": 3.9},
+    "redaction_reason": ""
+  },
+  {
+    "survey_id": "",
+    "country": "us",
+    "demographics": {},
+    "respondent_count": -1,
+    "is_anonymized": true,
+    "average_scores": {},
+    "redaction_reason": ""
+  }
+]

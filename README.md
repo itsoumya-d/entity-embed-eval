@@ -476,6 +476,14 @@ Limits: handles synchronous JSON batches and HTTP `/api/stats` + `/api/collect` 
 
 ---
 
+### Survey Privacy Runtime Adapter (`integrations/survey-analytics-privacy-runtime/`)
+
+`integrations/survey-analytics-privacy-runtime/` bridges `entity-embed-eval` with [`survey-analytics-privacy-runtime`](https://github.com/itsoumya-d/survey-analytics-privacy-runtime) over its public `src.survey_runtime` API and `AggregatedCohort` / `data/packs/<country>/rules.json` files so small-cell cohorts (`count < k`) and unanonymized rows are blocked before cohort theme embedding and cross-cohort drift tracking.
+Run `python3 integrations/survey-analytics-privacy-runtime/example.py` from a clean clone (before: exit `1`, `0/8` fixture cohorts processed; after: `1` command exits `0` in `0.116s` (`0.505 ms` pipeline time) with `rows_in=8 rows_embedded=3 rows_redacted=2 rows_rejected=3`, conserving `rows_in == rows_embedded + rows_redacted + rows_rejected`).
+Limits: processes JSON cohort batches and local subprocess invocations to `src.survey_runtime`; live ClickHouse cluster execution is not covered yet.
+
+---
+
 ### Idempotent Event Queue, Canary SLO Gate & Prometheus Metrics
 
 `entity_embed_eval.queue_worker` and the FastAPI endpoints (`/events/ingest`, `/rollout/evaluate`, `/metrics`) add tenant-partitioned idempotent deduplication, bounded retry/DLQ fault isolation, and `99.9%` / `200ms p95` canary rollout gating.
