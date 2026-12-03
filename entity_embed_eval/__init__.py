@@ -58,6 +58,14 @@ from .model_selector import (
     load_eval_suite,
     select_best_variant,
 )
+from .stream_pipeline import (
+    BoundedInferencePipeline,
+    PipelineBudget,
+    PipelineError,
+    PipelineMetrics,
+    StreamFrame,
+    run_stream_benchmark,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -112,4 +120,10 @@ __all__ = [
     "SelectionDecision",
     "load_eval_suite",
     "select_best_variant",
+    "BoundedInferencePipeline",
+    "PipelineBudget",
+    "PipelineError",
+    "PipelineMetrics",
+    "StreamFrame",
+    "run_stream_benchmark",
 ]
