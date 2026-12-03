@@ -1,0 +1,79 @@
+[
+  {
+    "appId": "shop-web",
+    "period": {"start": 1700000000, "end": 1700003600},
+    "pageViews": {"/": 420.0, "/pricing": 115.0, "/docs": 88.0},
+    "events": {"signup_click": 34.0, "checkout_start": 18.0},
+    "sessions": {"count": 310.0, "avgDurationSec": 142.5, "bounceRate": 0.31},
+    "noiseLevel": 0.05
+  },
+  {
+    "appId": "shop-web",
+    "period": {"start": 1700003600, "end": 1700007200},
+    "pageViews": {"/": 450.0, "/pricing": 130.0, "/docs": 95.0},
+    "events": {"signup_click": 40.0, "checkout_start": 22.0},
+    "sessions": {"count": 335.0, "avgDurationSec": 148.0, "bounceRate": 0.29},
+    "noiseLevel": 0.05
+  },
+  {
+    "appId": "shop-web",
+    "period": {"start": 1700003600, "end": 1700007200},
+    "pageViews": {"/": 450.0, "/pricing": 130.0, "/docs": 95.0},
+    "events": {"signup_click": 40.0, "checkout_start": 22.0},
+    "sessions": {"count": 335.0, "avgDurationSec": 148.0, "bounceRate": 0.29},
+    "noiseLevel": 0.05
+  },
+  {
+    "appId": "cloud-console",
+    "period": {"start": 1700000000, "end": 1700003600},
+    "pageViews": {"/clusters": 210.0, "/pipelines": 185.0},
+    "events": {"deploy_k8s": 44.0, "scale_worker": 19.0},
+    "sessions": {"count": 190.0, "avgDurationSec": 295.0, "bounceRate": 0.18},
+    "noiseLevel": 0.05
+  },
+  {
+    "appId": "cloud-console",
+    "period": {"start": 1700003600, "end": 1700007200},
+    "pageViews": {"/billing": 310.0, "/invoices": 240.0},
+    "events": {"export_csv": 55.0, "update_card": 14.0},
+    "sessions": {"count": 205.0, "avgDurationSec": 180.0, "bounceRate": 0.22},
+    "noiseLevel": 0.05
+  },
+  {
+    "appId": "docs-portal",
+    "period": {"start": 1700000000, "end": 1700003600},
+    "pageViews": {"/quickstart": 520.0, "/api": 410.0},
+    "events": {"copy_snippet": 190.0},
+    "sessions": {"count": 480.0, "avgDurationSec": 210.0, "bounceRate": 0.25},
+    "noiseLevel": 0.05
+  },
+  {
+    "appId": "edge-empty",
+    "period": {"start": 1700000000, "end": 1700000000},
+    "pageViews": {},
+    "events": {},
+    "sessions": {"count": 0.0, "avgDurationSec": 0.0, "bounceRate": 0.0},
+    "noiseLevel": 0.0
+  },
+  {
+    "appId": "",
+    "period": {"start": 1700000000, "end": 1700003600},
+    "pageViews": {"/": 10.0},
+    "events": {},
+    "sessions": {"count": 10.0, "avgDurationSec": 10.0, "bounceRate": 0.5}
+  },
+  {
+    "appId": "bad-period",
+    "period": {"start": 1700007200, "end": 1700003600},
+    "pageViews": {"/": 5.0},
+    "events": {},
+    "sessions": {"count": 5.0, "avgDurationSec": 12.0, "bounceRate": 0.4}
+  },
+  {
+    "appId": "bad-negative",
+    "period": {"start": 1700000000, "end": 1700003600},
+    "pageViews": {"/": -3.0},
+    "events": {},
+    "sessions": {"count": 2.0, "avgDurationSec": 10.0, "bounceRate": 0.1}
+  }
+]

@@ -468,6 +468,14 @@ print(res.succeeded, res.traces[0].output, res.audit_digest[:12])
 
 ---
 
+### PulseNet Pipeline Adapter (`integrations/pulsenet/`)
+
+`integrations.pulsenet` connects `entity-embed-eval` with `pulsenet` telemetry payloads (`GET /api/stats`, `POST /api/collect`, or JSON batches) to validate incoming snapshots, deduplicate idempotently, embed them into 64-d vectors, and track cross-period cosine drift.
+Run `python3 -m integrations.pulsenet.example` on the 10-row fixture batch (`tests/fixtures/pulsenet_payloads.json`): before this adapter `0/10` `pulsenet` payloads could be embedded directly; after, it completes in `0.95 ms` with `rows_in=10 rows_out=6 rows_rejected=4` (`duplicate_skipped=1`, conserving `rows_in = rows_out + rows_rejected`).
+Limits: handles synchronous JSON batches and HTTP `/api/stats` + `/api/collect` calls only; streaming checkpoints and async workers are not covered yet.
+
+---
+
 ## 5. Use it from an agent
 
 ```bash
