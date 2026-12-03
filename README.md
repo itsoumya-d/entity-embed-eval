@@ -476,6 +476,29 @@ Limits: handles synchronous JSON batches and HTTP `/api/stats` + `/api/collect` 
 
 ---
 
+### Idempotent Event Queue, Canary SLO Gate & Prometheus Metrics
+
+`entity_embed_eval.queue_worker` and the FastAPI endpoints (`/events/ingest`, `/rollout/evaluate`, `/metrics`) add tenant-partitioned idempotent deduplication, bounded retry/DLQ fault isolation, and `99.9%` / `200ms p95` canary rollout gating.
+
+Measured with `pytest tests/test_queue_worker.py`:
+- Before: `0 / 6` queue/SLO safety suites (`ModuleNotFoundError`).
+- After: `6 / 6` queue/SLO suites passing in `0.21s` (`100%` event conservation `submitted == processed + duplicate_skipped + dlq_count`).
+
+#### Runnable Example
+```python
+from entity_embed_eval import IngestionEvent, PartitionedEventQueue, evaluate_canary_slo
+
+q = PartitionedEventQueue(max_retries=2)
+res = q.ingest_and_process([IngestionEvent("e1", "t1", "k1", {"score": 90})], lambda _e: None)
+verdict = evaluate_canary_slo([45.0, 82.0, 120.0], error_count=0, total_requests=1000)
+print(res.processed, res.dlq_count, verdict.decision)
+```
+
+#### Limits
+- Deduplication keys and queue counters live in memory per worker process rather than external Redis/SQS brokers.
+
+---
+
 ## 5. Use it from an agent
 
 ```bash
