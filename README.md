@@ -419,6 +419,31 @@ print(decision.winner, decision.promoted, decision.evaluations[0].f1_lift)
 
 ---
 
+### Bounded Multi-Stream Inference Scheduler
+
+`entity_embed_eval.stream_pipeline` adds `BoundedInferencePipeline` and `run_stream_benchmark` for concurrent multi-stream processing with fixed queue capacity (`max_queue_depth`), micro-batching (`batch_size`), graceful degradation (`drop_oldest` or `reject_newest` back-pressure), and p95 latency SLO monitoring.
+
+Measured on a 64-frame / 4-stream burst with `run_stream_benchmark`:
+- `batch_size=1` (single-item baseline): **p95 = 79.9 ms** (`769.23 fps`, `degraded=True`, `64` batch runs).
+- `batch_size=8` (micro-batched bounded queue): **p95 = 17.0 ms** (`4000.0 fps`, `degraded=False`, `8` batch runs).
+
+#### Runnable Example
+
+```python
+from entity_embed_eval import BoundedInferencePipeline, Entity, PipelineBudget, StreamFrame
+
+pipe = BoundedInferencePipeline(PipelineBudget(max_queue_depth=16, batch_size=8, latency_budget_ms=50.0))
+pipe.submit(StreamFrame("cam-1", 0, Entity(id="f-0", text="worker helmet check", entity_type="frame"), 0.0))
+outputs, metrics = pipe.drain_batches(now_ms=1.0)
+print(len(outputs), metrics.p95_latency_ms, metrics.degraded)
+```
+
+#### What is Not Covered Yet
+- Direct GPU kernel decoding (NVIDIA DeepStream / GStreamer pipelines) or asynchronous multi-process worker IPC; uses synchronous injected batch callables.
+- Persistent cross-restart queue durability beyond in-memory bounded ring buffers.
+
+---
+
 ## 5. Use it from an agent
 
 ```bash
