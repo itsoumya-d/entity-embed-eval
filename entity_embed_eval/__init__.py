@@ -66,6 +66,20 @@ from .stream_pipeline import (
     StreamFrame,
     run_stream_benchmark,
 )
+from .tool_workflow import (
+    GovernedContext,
+    GovernedToolRunner,
+    StepTrace,
+    ToolCallStep,
+    ToolSpec,
+    WorkflowDependencyError,
+    WorkflowEvalCase,
+    WorkflowEvalSummary,
+    WorkflowRunResult,
+    benchmark_tool_workflow,
+    evaluate_tool_workflow,
+    get_default_workflow_eval_cases,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -126,4 +140,16 @@ __all__ = [
     "PipelineMetrics",
     "StreamFrame",
     "run_stream_benchmark",
+    "GovernedContext",
+    "GovernedToolRunner",
+    "StepTrace",
+    "ToolCallStep",
+    "ToolSpec",
+    "WorkflowDependencyError",
+    "WorkflowEvalCase",
+    "WorkflowEvalSummary",
+    "WorkflowRunResult",
+    "benchmark_tool_workflow",
+    "evaluate_tool_workflow",
+    "get_default_workflow_eval_cases",
 ]
