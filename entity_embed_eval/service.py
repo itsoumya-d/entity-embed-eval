@@ -14,6 +14,13 @@ from .evaluation import (
 )
 from .partner_adapter import FieldDiagnosticReport, PartnerSchemaAdapter
 from .queue_worker import IngestionEvent, PartitionedEventQueue, QueueProcessingError, evaluate_canary_slo
+from .feature_transforms import (
+    DEFAULT_FEATURE_SCHEMA,
+    FeatureTransformError,
+    ServingDeploymentConfig,
+    transform_training_batch,
+    validate_serving_config,
+)
 
 app = FastAPI(
     title="Entity Representation & Embedding Evaluation API",
@@ -186,4 +193,30 @@ def evaluate_rollout_endpoint(req: CanarySLORequest):
 @app.get("/metrics", response_class=PlainTextResponse)
 def prometheus_metrics_endpoint():
     return event_queue.render_prometheus_metrics()
+
+
+class FeatureTransformRequest(BaseModel):
+    rows: List[Dict[str, Any]]
+    region: str = "asia-southeast1"
+    min_replicas: int = 1
+    max_replicas: int = 4
+    traffic_splits: Dict[str, int] = Field(default_factory=lambda: {"champion": 100})
+
+
+@app.post("/features/transform")
+def transform_features_endpoint(req: FeatureTransformRequest):
+    try:
+        validate_serving_config(
+            ServingDeploymentConfig(
+                region=req.region,
+                allowed_regions=("asia-southeast1",),
+                min_replicas=req.min_replicas,
+                max_replicas=req.max_replicas,
+                traffic_splits=req.traffic_splits,
+            )
+        )
+        vectors, fingerprint = transform_training_batch(req.rows, DEFAULT_FEATURE_SCHEMA)
+        return {"schema_fingerprint": fingerprint, "region": req.region, "vectors": vectors}
+    except FeatureTransformError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 

@@ -98,6 +98,20 @@ from .multi_source_reconciler import (
     TargetSinkProtocol,
     reconcile_enterprise_sources,
 )
+from .feature_transforms import (
+    DEFAULT_FEATURE_SCHEMA,
+    EVAL_FEATURE_CASES,
+    CategoricalFeatureSpec,
+    FeatureParityCase,
+    FeatureSchemaSpec,
+    FeatureTransformError,
+    NumericFeatureSpec,
+    ServingDeploymentConfig,
+    run_feature_parity_eval,
+    transform_feature_row,
+    transform_training_batch,
+    validate_serving_config,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -184,4 +198,16 @@ __all__ = [
     "TargetSinkError",
     "TargetSinkProtocol",
     "reconcile_enterprise_sources",
+    "DEFAULT_FEATURE_SCHEMA",
+    "EVAL_FEATURE_CASES",
+    "CategoricalFeatureSpec",
+    "FeatureParityCase",
+    "FeatureSchemaSpec",
+    "FeatureTransformError",
+    "NumericFeatureSpec",
+    "ServingDeploymentConfig",
+    "run_feature_parity_eval",
+    "transform_feature_row",
+    "transform_training_batch",
+    "validate_serving_config",
 ]

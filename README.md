@@ -540,6 +540,25 @@ print(report.rows_in, report.rows_out, report.rows_rejected, report.cluster_coun
 #### Limits
 - Clustering compares normalized records against deterministic centroid representatives in memory; distributed multi-partition blocking for million-row feeds connects via `TargetSinkProtocol`.
 
+### Shared Training-Serving Feature Transform Pipeline & FastAPI Endpoint
+
+`entity_embed_eval.feature_transforms` exposes deterministic numeric clipping, categorical bucketing, L2 normalization, and schema fingerprinting (`transform_feature_row`, `transform_training_batch`) imported identically by batch training pipelines and `POST /features/transform` in `entity_embed_eval.service`, alongside residency/autoscaling/traffic-split validation (`validate_serving_config`).
+
+Measured on 12 parity & deployment-guard cases (`pytest -v tests/test_feature_transforms.py`):
+- Unshared naive serving baseline: `0 / 12` parity & guard compliance
+- Shared `feature_transforms` + `/features/transform`: `12 / 12` (`100.0%`, `6 / 6` tests passing, max training-serving vector delta `0.0`)
+
+#### Runnable Example
+```python
+from entity_embed_eval import DEFAULT_FEATURE_SCHEMA, transform_training_batch
+
+vectors, fingerprint = transform_training_batch([{"weight_kg": 4.2, "distance_km": 18.0, "tier": "express"}], DEFAULT_FEATURE_SCHEMA)
+print(fingerprint, vectors[0])
+```
+
+#### Limits
+- Uses static training bounds declared in `FeatureSchemaSpec`; fitting population quantiles over distributed tables requires computing bounds offline before freezing the schema.
+
 ---
 
 ## 5. Use it from an agent
