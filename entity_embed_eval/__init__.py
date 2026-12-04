@@ -89,6 +89,15 @@ from .tool_workflow import (
     evaluate_tool_workflow,
     get_default_workflow_eval_cases,
 )
+from .multi_source_reconciler import (
+    ReconciliationError,
+    ReconciliationReport,
+    SourceMappingRule,
+    SourceRecord,
+    TargetSinkError,
+    TargetSinkProtocol,
+    reconcile_enterprise_sources,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -168,4 +177,11 @@ __all__ = [
     "benchmark_tool_workflow",
     "evaluate_tool_workflow",
     "get_default_workflow_eval_cases",
+    "ReconciliationError",
+    "ReconciliationReport",
+    "SourceMappingRule",
+    "SourceRecord",
+    "TargetSinkError",
+    "TargetSinkProtocol",
+    "reconcile_enterprise_sources",
 ]
