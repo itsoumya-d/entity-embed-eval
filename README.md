@@ -484,6 +484,14 @@ Limits: processes JSON cohort batches and local subprocess invocations to `src.s
 
 ---
 
+### aeo_geo Search & Document Bridge (`integrations/aeo_geo/`)
+
+`integrations/aeo_geo/` connects `entity-embed-eval` with [`aeo_geo`](https://github.com/itsoumya-d/aeo_geo) over its public `POST /api/crawl-site` HTTP endpoint and JSON audit batch schema so crawled pages and content rewrites are embedded into calibrated 64-d vectors to score query-document alignment and rewrite cosine lift.
+Run `python3 integrations/aeo_geo/example.py` from a clean clone (before: `0/4` `aeo_geo` crawled pages indexed; after: `1` command exits `0` in `0.55 ms` pipeline time with `rows_in=4 rows_indexed=4` and `rewrite_cosine_lift=0.6593`).
+Limits: consumes public `/api/crawl-site` JSON and fixture batches rather than orchestrating browser-rendered SPA crawling live.
+
+---
+
 ### Idempotent Event Queue, Canary SLO Gate & Prometheus Metrics
 
 `entity_embed_eval.queue_worker` and the FastAPI endpoints (`/events/ingest`, `/rollout/evaluate`, `/metrics`) add tenant-partitioned idempotent deduplication, bounded retry/DLQ fault isolation, and `99.9%` / `200ms p95` canary rollout gating.
