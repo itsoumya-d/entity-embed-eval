@@ -11,6 +11,12 @@ from typing import Any, List, Optional
 
 from .core import Entity, RepresentationEngine, cosine_similarity
 from .evaluation import RelevancePair, evaluate_embeddings
+from .calibration_monitor import (
+    DeviceReading,
+    evaluate_device_calibration,
+    load_calibration_baseline,
+    serialize_calibration_report,
+)
 from .verify_repair import repair_output, verify_output
 
 
@@ -123,6 +129,33 @@ def run_repair(args: argparse.Namespace) -> int:
         return 1
 
 
+def run_calibration_check(args: argparse.Namespace) -> int:
+    try:
+        raw_readings = _load_json(args.input)
+        if not isinstance(raw_readings, list):
+            sys.stderr.write("Error: --input readings must be a JSON array\n")
+            return 1
+        baselines = load_calibration_baseline(args.baseline)
+        readings = [
+            DeviceReading(
+                device_id=str(r.get("device_id", "")),
+                channel=str(r.get("channel", "")),
+                sequence=int(r.get("sequence", -1)),
+                value=float(r.get("value", float("nan"))),
+                unit=str(r.get("unit", "")),
+                timestamp_epoch_s=float(r.get("timestamp_epoch_s", float("nan"))),
+                status=str(r.get("status", "ok")),
+            )
+            for r in raw_readings
+        ]
+        report = evaluate_device_calibration(readings, baselines, now_epoch_s=args.now, max_queue_size=args.max_queue_size)
+        print(json.dumps(serialize_calibration_report(report), indent=2))
+        return 0 if report.calibrated_ok else 2
+    except Exception as e:
+        sys.stderr.write(f"Error during calibration-check: {e}\n")
+        return 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="entity-embed-eval", description="Multimodal entity representation and offline evaluation CLI.")
     sub = p.add_subparsers(dest="command")
@@ -159,13 +192,19 @@ def build_parser() -> argparse.ArgumentParser:
     pr.add_argument("--out", type=str)
     pr.add_argument("--rubric", type=str)
     pr.add_argument("--max-rounds", type=int, default=3)
+
+    pcal = sub.add_parser("calibration-check")
+    pcal.add_argument("--input", type=str, required=True)
+    pcal.add_argument("--baseline", type=str, required=True)
+    pcal.add_argument("--now", type=float, default=None)
+    pcal.add_argument("--max-queue-size", type=int, default=256)
     return p
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    handlers = {"embed": run_embed, "compare": run_compare, "benchmark": run_benchmark, "verify": run_verify, "repair": run_repair}
+    handlers = {"embed": run_embed, "compare": run_compare, "benchmark": run_benchmark, "verify": run_verify, "repair": run_repair, "calibration-check": run_calibration_check}
     h = handlers.get(args.command)
     if not h:
         parser.print_help(sys.stderr)

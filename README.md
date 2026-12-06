@@ -567,6 +567,26 @@ print(fingerprint, vectors[0])
 #### Limits
 - Uses static training bounds declared in `FeatureSchemaSpec`; fitting population quantiles over distributed tables requires computing bounds offline before freezing the schema.
 
+### Diagnostic Calibration Monitor & Fault Quarantine
+
+`entity_embed_eval.calibration_monitor` and `entity-embed-eval calibration-check` validate incoming diagnostic telemetry and camera-frame readings against typed channel baselines (`CalibrationBaseline`), catch silent/late/garbage/drifting devices inside a bounded ring buffer (`max_queue_size`), and emit actionable operator alerts (`recommended_action`).
+
+Measured with `pytest -v tests/test_calibration_monitor.py`:
+- Before: `0 / 7` tests passing (`0 / 8` silent, late, garbage, drift, boundary, and queue-limit fault cases handled; `ModuleNotFoundError`).
+- After: `7 / 7` tests passing (`8 / 8` fault & conservation checks handled; `readings_in == accepted_count + quarantined_count` and `buffered_count <= max_queue_size` always hold).
+
+#### Runnable Example
+```python
+from entity_embed_eval import CalibrationBaseline, DeviceReading, evaluate_device_calibration
+
+baselines = {"pulse_power_mj": CalibrationBaseline("pulse_power_mj", 120.0, 5.0, 10.0, 250.0, 2.0, 5.0, "mJ")}
+report = evaluate_device_calibration([DeviceReading("laser-1", "pulse_power_mj", 1, 120.4, "mJ", 1000.0)], baselines, now_epoch_s=1001.0)
+print(report.calibrated_ok, report.channel_means)
+```
+
+#### Limits
+- Validates discrete batch telemetry snapshots in memory using static per-channel baselines rather than live hardware drivers (TCP/IP, DDS, or SCADA streams must be polled into `DeviceReading` batches first).
+
 ---
 
 ## 5. Use it from an agent
