@@ -112,6 +112,16 @@ from .feature_transforms import (
     transform_training_batch,
     validate_serving_config,
 )
+from .calibration_monitor import (
+    CalibrationBaseline,
+    CalibrationError,
+    CalibrationReport,
+    DeviceAlert,
+    DeviceReading,
+    evaluate_device_calibration,
+    load_calibration_baseline,
+    serialize_calibration_report,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -210,4 +220,12 @@ __all__ = [
     "transform_feature_row",
     "transform_training_batch",
     "validate_serving_config",
+    "CalibrationBaseline",
+    "CalibrationError",
+    "CalibrationReport",
+    "DeviceAlert",
+    "DeviceReading",
+    "evaluate_device_calibration",
+    "load_calibration_baseline",
+    "serialize_calibration_report",
 ]
