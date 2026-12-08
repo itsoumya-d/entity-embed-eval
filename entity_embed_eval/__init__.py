@@ -122,6 +122,16 @@ from .calibration_monitor import (
     load_calibration_baseline,
     serialize_calibration_report,
 )
+from .plant_operations import (
+    PlantDeploymentConfig,
+    PlantEvalSummary,
+    PlantEventRecord,
+    PlantOperationsReport,
+    PlantPipelineError,
+    QuarantinedPlantEvent,
+    build_plant_operations_snapshot,
+    run_plant_ops_eval,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -228,4 +238,12 @@ __all__ = [
     "evaluate_device_calibration",
     "load_calibration_baseline",
     "serialize_calibration_report",
+    "PlantDeploymentConfig",
+    "PlantEvalSummary",
+    "PlantEventRecord",
+    "PlantOperationsReport",
+    "PlantPipelineError",
+    "QuarantinedPlantEvent",
+    "build_plant_operations_snapshot",
+    "run_plant_ops_eval",
 ]
