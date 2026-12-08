@@ -1,0 +1,14 @@
+[
+  { "entity_id": "sg-fin-01", "text": "corporate card settlement invoice reconciliation etf portfolio", "entity_type": "post", "tags": ["finance", "liquidity"], "amount_minor": 45000, "currency": "SGD", "channel": "POS_CHIP", "expected_pass": true },
+  { "entity_id": "sg-fin-02", "text": "investment bond yield treasury savings settlement", "entity_type": "post", "tags": ["finance", "bonds"], "amount_minor": 120000, "currency": "SGD", "channel": "ECOM", "expected_pass": true },
+  { "entity_id": "sg-fin-03", "text": "fund liquidity commission ledger audit posting", "entity_type": "post", "tags": ["finance", "funds"], "amount_minor": 300000, "currency": "POS_CHIP", "expected_pass": true },
+  { "entity_id": "sg-fin-04", "text": "retirement portfolio allocation investing yield", "entity_type": "post", "tags": ["finance", "investing"], "amount_minor": 15000, "currency": "SGD", "channel": "ECOM", "expected_pass": true },
+  { "entity_id": "sg-fin-05", "text": "treasury bond yield commission liquidity portfolio", "entity_type": "post", "tags": ["finance", "etf"], "amount_minor": 50000, "currency": "SGD", "channel": "POS_CHIP", "expected_pass": true },
+  { "entity_id": "sg-fin-06", "text": "savings etf fund balance ledger check", "entity_type": "post", "tags": ["finance", "savings"], "amount_minor": 99000, "currency": "SGD", "channel": "ECOM", "expected_pass": true },
+  { "entity_id": "sg-fin-07", "text": "portfolio commission investing bond liquidity", "entity_type": "post", "tags": ["finance", "portfolio"], "amount_minor": 210000, "currency": "SGD", "channel": "POS_CHIP", "expected_pass": true },
+  { "entity_id": "sg-noise-08", "text": "sourdough bread baking yeast starter oven roast coffee", "entity_type": "post", "tags": ["food", "baking"], "amount_minor": 4500, "currency": "SGD", "channel": "POS_CHIP", "expected_pass": false },
+  { "entity_id": "sg-noise-09", "text": "165hz gaming monitor mechanical keyboard tactile switches fps", "entity_type": "ad", "tags": ["gaming", "hardware"], "amount_minor": 85000, "currency": "SGD", "channel": "ECOM", "expected_pass": false },
+  { "entity_id": "sg-noise-10", "text": "marathon running pacing training hydration gel fitness", "entity_type": "post", "tags": ["fitness"], "amount_minor": 12000, "currency": "SGD", "channel": "POS_CHIP", "expected_pass": false },
+  { "entity_id": "sg-noise-11", "text": "car suspension sway bar commuter mechanic automotive", "entity_type": "post", "tags": ["automotive"], "amount_minor": 64000, "currency": "SGD", "channel": "POS_CHIP", "expected_pass": false },
+  { "entity_id": "sg-dup-12", "text": "corporate card settlement invoice reconciliation etf portfolio", "entity_type": "post", "tags": ["finance", "liquidity"], "amount_minor": 45000, "currency": "SGD", "channel": "POS_CHIP", "expected_pass": false }
+]
