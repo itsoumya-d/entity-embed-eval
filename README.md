@@ -589,6 +589,20 @@ print(report.calibrated_ok, report.channel_means)
 
 ---
 
+### Plant Operations Integration & AI Foundation Pipeline
+
+Unifies heterogeneous industrial plant data feeds (`erp`, `mes`, `historian`, `control_system`) into a single validated workflow snapshot while quarantining unknown, stale, future-skewed, and non-finite records under strict event conservation (`events_in == integrated_count + quarantined_count`). Verified records are scored for cross-system semantic coherence with `RepresentationEngine` and routed to `PROCEED`, `HOLD_MISSING_FEED`, or `ESCALATE_OPERATOR` actions.
+
+```bash
+python3 -c 'from entity_embed_eval import run_plant_ops_eval; print(run_plant_ops_eval())'
+# PlantEvalSummary(total_cases=12, baseline_passed=6, pipeline_passed=12, baseline_accuracy=0.5, pipeline_accuracy=1.0)
+```
+
+#### Limits
+- Validates discrete telemetry record batches in memory and delegates dispatch via caller-supplied `workflow_sink` callbacks rather than embedding native OPC-UA, Modbus, or ERP socket drivers.
+
+---
+
 ## 5. Use it from an agent
 
 ```bash
