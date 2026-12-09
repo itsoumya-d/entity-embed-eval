@@ -635,6 +635,22 @@ python3 -c 'from entity_embed_eval import run_context_verification_benchmark; b 
 
 ---
 
+### Durable Multi-Channel Agent Workflow Engine
+
+After this, platform engineers can execute, pause, and resume checkpointed multi-channel agent workflows across inbox, telephony, TMS, ERP, EDI, SFTP, API, and event queues with one CLI command (`entity-embed-eval durable-eval`).
+
+`entity_embed_eval/durable_workflow.py` persists per-step completion checkpoints (`DurableWorkflowEngine`), skips already-completed steps on replay, retries transient connector failures, routes exhausted connectors to `fallback_channel`, and halts cleanly on human escalation gates (`PAUSED_ESCALATION`) until `resume_approved=True`.
+
+```bash
+entity-embed-eval durable-eval
+# {"total_cases": 12, "baseline_passed": 6, "baseline_accuracy": 0.5, "durable_passed": 12, "durable_accuracy": 1.0}
+```
+
+#### Limits
+- Executes synchronous caller-provided channel callables and local JSON file checkpoints rather than embedded async message brokers or distributed SQL locks.
+
+---
+
 ## 5. Card Spend Control Guard Integration
 
 Together, `entity-embed-eval` and `card-spend-control-guard` score financial/spend entities with calibrated embeddings and gate settlement on double-entry ledger verification via `integrations/card-spend-control-guard/` (`baseline=5/12 -> gated=12/12`, `rows_in = 7 out + 5 rejected`).

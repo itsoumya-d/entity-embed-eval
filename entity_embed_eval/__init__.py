@@ -156,6 +156,16 @@ from .context_graph import (
     VerificationCheckSpec,
     run_context_verification_benchmark,
 )
+from .durable_workflow import (
+    ChannelAction,
+    ChannelConnectorError,
+    DurableRunReport,
+    DurableWorkflowEngine,
+    DurableWorkflowError,
+    SUPPORTED_CHANNELS,
+    WorkflowEvalSummary as DurableEvalSummary,
+    benchmark_durable_workflow,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -290,4 +300,12 @@ __all__ = [
     "RetrievedContextWindow",
     "VerificationCheckSpec",
     "run_context_verification_benchmark",
+    "ChannelAction",
+    "ChannelConnectorError",
+    "DurableRunReport",
+    "DurableWorkflowEngine",
+    "DurableWorkflowError",
+    "SUPPORTED_CHANNELS",
+    "DurableEvalSummary",
+    "benchmark_durable_workflow",
 ]

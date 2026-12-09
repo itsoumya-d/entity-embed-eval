@@ -18,6 +18,7 @@ from .calibration_monitor import (
     serialize_calibration_report,
 )
 from .verify_repair import repair_output, verify_output
+from .durable_workflow import benchmark_durable_workflow
 
 
 def _load_json(path_str: str) -> Any:
@@ -156,6 +157,12 @@ def run_calibration_check(args: argparse.Namespace) -> int:
         return 1
 
 
+def run_durable_eval(_args: argparse.Namespace) -> int:
+    base, dur = benchmark_durable_workflow()
+    print(json.dumps({"total_cases": dur.total_cases, "baseline_passed": base.passed_cases, "baseline_accuracy": base.accuracy, "durable_passed": dur.passed_cases, "durable_accuracy": dur.accuracy}, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="entity-embed-eval", description="Multimodal entity representation and offline evaluation CLI.")
     sub = p.add_subparsers(dest="command")
@@ -198,13 +205,14 @@ def build_parser() -> argparse.ArgumentParser:
     pcal.add_argument("--baseline", type=str, required=True)
     pcal.add_argument("--now", type=float, default=None)
     pcal.add_argument("--max-queue-size", type=int, default=256)
+    sub.add_parser("durable-eval")
     return p
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    handlers = {"embed": run_embed, "compare": run_compare, "benchmark": run_benchmark, "verify": run_verify, "repair": run_repair, "calibration-check": run_calibration_check}
+    handlers = {"embed": run_embed, "compare": run_compare, "benchmark": run_benchmark, "verify": run_verify, "repair": run_repair, "calibration-check": run_calibration_check, "durable-eval": run_durable_eval}
     h = handlers.get(args.command)
     if not h:
         parser.print_help(sys.stderr)
