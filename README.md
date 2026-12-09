@@ -619,6 +619,22 @@ python3 -c 'from entity_embed_eval import run_trace_regression_benchmark; b = ru
 
 ---
 
+### Cross-Repo Context Graph Store & Change Verification
+
+Builds a deterministic, token-budgeted knowledge graph across repository entities (`ContextNode`, `ContextEdge`) so verification workflows retrieve required dependencies and test coverage before checking commit freshness and invariant hooks.
+
+`entity_embed_eval/context_graph.py` validates acyclic dependency graphs, ranks dependency/test edges with `RepresentationEngine` + `cosine_similarity` under strict `token_budget` packing (`ContextGraphStore`), and reports `missing_dependency`, `stale_commit`, `untested_change`, or `check_error` findings (`verify_change_context`).
+
+```bash
+python3 -c 'from entity_embed_eval import run_context_verification_benchmark; b = run_context_verification_benchmark(); print(f"{b.naive_passed}/{b.total_cases} ({b.naive_accuracy}) -> {b.graph_passed}/{b.total_cases} ({b.graph_accuracy})")'
+# 6/12 (0.5) -> 12/12 (1.0)
+```
+
+#### Limits
+- Operates on caller-supplied `ContextNode` / `ContextEdge` snapshots and deterministic local embeddings rather than spawning background language servers or cloning remote repositories at verification time.
+
+---
+
 ## 5. Card Spend Control Guard Integration
 
 Together, `entity-embed-eval` and `card-spend-control-guard` score financial/spend entities with calibrated embeddings and gate settlement on double-entry ledger verification via `integrations/card-spend-control-guard/` (`baseline=5/12 -> gated=12/12`, `rows_in = 7 out + 5 rejected`).

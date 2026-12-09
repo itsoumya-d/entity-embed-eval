@@ -145,6 +145,17 @@ from .agent_eval_loop import (
     load_agent_eval_dataset,
     run_trace_regression_benchmark,
 )
+from .context_graph import (
+    ChangeVerificationReport,
+    ContextEdge,
+    ContextGraphStore,
+    ContextNode,
+    ContextStoreError,
+    ContextVerificationBenchmarkSummary,
+    RetrievedContextWindow,
+    VerificationCheckSpec,
+    run_context_verification_benchmark,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -270,4 +281,13 @@ __all__ = [
     "evaluate_agent_dataset",
     "load_agent_eval_dataset",
     "run_trace_regression_benchmark",
+    "ChangeVerificationReport",
+    "ContextEdge",
+    "ContextGraphStore",
+    "ContextNode",
+    "ContextStoreError",
+    "ContextVerificationBenchmarkSummary",
+    "RetrievedContextWindow",
+    "VerificationCheckSpec",
+    "run_context_verification_benchmark",
 ]
