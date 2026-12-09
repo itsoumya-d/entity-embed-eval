@@ -603,6 +603,22 @@ python3 -c 'from entity_embed_eval import run_plant_ops_eval; print(run_plant_op
 
 ---
 
+### Agent Evaluation Dataset, Verification & Regression Loop
+
+After this, engineers can verify agent answers, retrieval grounding, latency/cost budgets, and baseline regressions across an eval dataset from one Python call or CLI command.
+
+`entity_embed_eval/agent_eval_loop.py` scores retrieved chunk grounding using `RepresentationEngine` + `cosine_similarity`, verifies required facts, isolates failing external `VerifierSpec` hooks, enforces per-case latency/cost ceilings, and blocks regressions against `BaselineEvalSnapshot` (`PROMOTE`, `BLOCK_REGRESSION`, `HOLD_REVIEW`, or `ROLLBACK`).
+
+```bash
+python3 -c 'from entity_embed_eval import run_trace_regression_benchmark; b = run_trace_regression_benchmark(); print(f"{b.baseline_passed}/{b.total_cases} ({b.baseline_accuracy}) -> {b.eval_passed}/{b.total_cases} ({b.eval_accuracy})")'
+# 6/12 (0.5) -> 12/12 (1.0)
+```
+
+#### Limits
+- Evaluates static JSON datasets and recorded `AgentTraceRecord` traces using deterministic local embeddings and caller-supplied `VerifierSpec` hooks without invoking live remote LLM APIs directly.
+
+---
+
 ## 5. Card Spend Control Guard Integration
 
 Together, `entity-embed-eval` and `card-spend-control-guard` score financial/spend entities with calibrated embeddings and gate settlement on double-entry ledger verification via `integrations/card-spend-control-guard/` (`baseline=5/12 -> gated=12/12`, `rows_in = 7 out + 5 rejected`).

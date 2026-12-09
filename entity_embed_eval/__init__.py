@@ -132,6 +132,19 @@ from .plant_operations import (
     build_plant_operations_snapshot,
     run_plant_ops_eval,
 )
+from .agent_eval_loop import (
+    AgentEvalCase,
+    AgentTraceRecord,
+    BaselineEvalSnapshot,
+    CaseEvalOutcome,
+    TraceEvalError,
+    TraceEvalReport,
+    TraceRegressionBenchmarkSummary,
+    VerifierSpec,
+    evaluate_agent_dataset,
+    load_agent_eval_dataset,
+    run_trace_regression_benchmark,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -246,4 +259,15 @@ __all__ = [
     "QuarantinedPlantEvent",
     "build_plant_operations_snapshot",
     "run_plant_ops_eval",
+    "AgentEvalCase",
+    "AgentTraceRecord",
+    "BaselineEvalSnapshot",
+    "CaseEvalOutcome",
+    "TraceEvalError",
+    "TraceEvalReport",
+    "TraceRegressionBenchmarkSummary",
+    "VerifierSpec",
+    "evaluate_agent_dataset",
+    "load_agent_eval_dataset",
+    "run_trace_regression_benchmark",
 ]
