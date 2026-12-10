@@ -21,6 +21,7 @@ from .feature_transforms import (
     transform_training_batch,
     validate_serving_config,
 )
+from .credit_agent_router import CreditAgentError, CreditAgentRequest, evaluate_credit_agent_request
 
 app = FastAPI(
     title="Entity Representation & Embedding Evaluation API",
@@ -219,4 +220,39 @@ def transform_features_endpoint(req: FeatureTransformRequest):
         return {"schema_fingerprint": fingerprint, "region": req.region, "vectors": vectors}
     except FeatureTransformError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+class CreditAgentPayload(BaseModel):
+    request_id: str
+    market: str
+    principal_cents: int
+    apr_bps: int
+    term_months: int
+    prompt_text: str
+    context_docs: List[str]
+    requested_tool: Optional[str] = None
+    min_groundedness: float = 0.50
+
+
+@app.post("/v1/credit-agent/evaluate")
+def credit_agent_evaluate(req: CreditAgentPayload) -> Dict[str, Any]:
+    try:
+        res = evaluate_credit_agent_request(
+            CreditAgentRequest(
+                request_id=req.request_id,
+                market=req.market,
+                principal_cents=req.principal_cents,
+                apr_bps=req.apr_bps,
+                term_months=req.term_months,
+                prompt_text=req.prompt_text,
+                context_docs=tuple(req.context_docs),
+                requested_tool=req.requested_tool,
+                min_groundedness=req.min_groundedness,
+            )
+        )
+        return res.__dict__
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except CreditAgentError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
 

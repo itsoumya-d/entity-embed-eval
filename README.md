@@ -651,6 +651,19 @@ entity-embed-eval durable-eval
 
 ---
 
+### Multi-Market Responsible Credit & Agent Router (`entity_embed_eval/credit_agent_router.py`)
+
+Evaluates internal credit-operations and financial AI agent requests across Southeast Asia markets (`SG`, `ID`, `VN`, `PH`, `TH`) via Python API and FastAPI (`POST /v1/credit-agent/evaluate`), enforcing integer-minor-unit (`cents`) exposure/APR/term caps stored as data (`MARKET_CREDIT_POLICIES`), context groundedness via `ResponsibleAIGate`, prompt-injection detection, and approved tool-registry gates with order-invariant SHA-256 audit digests.
+
+Measured on the fixed 12-case benchmark (`pytest -v tests/test_credit_agent_router.py` -> `6/6` passing, and `python3 -c 'from entity_embed_eval import run_credit_agent_benchmark; print(run_credit_agent_benchmark())'`):
+- Unguarded pass-through baseline: **`4 / 12` (`0.3333`)**
+- Guarded `evaluate_credit_agent_request`: **`12 / 12` (`1.0000`)**
+
+#### Limits
+- Validates underwriting policies and groundedness against supplied `context_docs` and optional provider callbacks rather than connecting to external credit bureaus or persisting transactions to Postgres.
+
+---
+
 ## 5. Card Spend Control Guard Integration
 
 Together, `entity-embed-eval` and `card-spend-control-guard` score financial/spend entities with calibrated embeddings and gate settlement on double-entry ledger verification via `integrations/card-spend-control-guard/` (`baseline=5/12 -> gated=12/12`, `rows_in = 7 out + 5 rejected`).

@@ -166,6 +166,17 @@ from .durable_workflow import (
     WorkflowEvalSummary as DurableEvalSummary,
     benchmark_durable_workflow,
 )
+from .credit_agent_router import (
+    APPROVED_CREDIT_TOOLS,
+    MARKET_CREDIT_POLICIES,
+    CreditAgentBenchmarkSummary,
+    CreditAgentDecision,
+    CreditAgentError,
+    CreditAgentRequest,
+    MarketCreditPolicy,
+    evaluate_credit_agent_request,
+    run_credit_agent_benchmark,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -308,4 +319,13 @@ __all__ = [
     "SUPPORTED_CHANNELS",
     "DurableEvalSummary",
     "benchmark_durable_workflow",
+    "APPROVED_CREDIT_TOOLS",
+    "MARKET_CREDIT_POLICIES",
+    "CreditAgentBenchmarkSummary",
+    "CreditAgentDecision",
+    "CreditAgentError",
+    "CreditAgentRequest",
+    "MarketCreditPolicy",
+    "evaluate_credit_agent_request",
+    "run_credit_agent_benchmark",
 ]
