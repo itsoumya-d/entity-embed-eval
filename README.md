@@ -712,7 +712,26 @@ Prompt to give your agent (Claude Code, Codex, Cursor):
 - **Schedule:** `.github/workflows/watch.yml` runs `python3 scripts/watch.py` daily at `06:00 UTC` (never failing CI if an upstream page is down or slow).
 - **Human-approved updates:** When stripped page text changes, the workflow commits dated diffs under `watch/` and opens a `Source changed:` issue so a human reviews and approves every rule update manually; at runtime, `check_source_freshness` warns if local rules predate `watch/latest.json`.
 
-## 6. License
+## 6. Cost-Aware Fine-Tuned Model Routing Gate
+
+`route_step` (`entity_embed_eval/cost_router_eval.py`) selects the lowest-cost healthy open/LoRA or frontier `ModelEndpoint` that passes both task eval quality (`min_eval_pass_rate`) and vLLM serving latency/GPU saturation SLOs (`p95_ttft_ms <= max_ttft_ms`, `gpu_util_pct <= 95.0`).
+
+```python
+from entity_embed_eval import ModelEndpoint, RoutingStep, route_step
+
+decision = route_step(
+    RoutingStep("patch-1", "code_edit", 0.90, 400.0, 4000, 1000),
+    [ModelEndpoint("llama-32b-vllm", "open_vllm", 0.0018, 280.0, 82.0, 74.0, 0.91, lora_adapter="code-patch-sft")],
+)
+print(decision.selected_model, decision.estimated_cost_usd)
+```
+
+Measured with `python3 -m entity_embed_eval.cost_router_eval --eval`: naive cheapest-first baseline **`4 / 12` SLA-compliant steps** -> **`12 / 12` SLA-compliant steps** (`6/6` tests in `tests/test_cost_router_eval.py`).
+
+### Limits
+- Routes over caller-supplied or callback-probed endpoint metrics in memory rather than dispatching live vLLM HTTP inference calls.
+
+## 7. License
 
 MIT
 
