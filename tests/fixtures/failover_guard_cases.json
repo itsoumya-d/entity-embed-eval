@@ -1,0 +1,94 @@
+{
+  "pairs": [
+    {
+      "id": "q1-rag-pgvector",
+      "query": "hybrid retrieval pgvector embeddings reranking sql corpus",
+      "target": "pgvector hybrid semantic retrieval reranker sql index cluster",
+      "tags": ["rag", "pgvector", "retrieval"],
+      "stream_id": "beacon-a",
+      "guard_passed": true,
+      "expected_route": true
+    },
+    {
+      "id": "q2-cloud-k8s",
+      "query": "enterprise kubernetes fargate cluster telemetry monitoring",
+      "target": "managed kubernetes container cluster observability telemetry service",
+      "tags": ["cloud", "kubernetes", "telemetry"],
+      "stream_id": "beacon-b",
+      "guard_passed": true,
+      "expected_route": true
+    },
+    {
+      "id": "q3-erp-schema",
+      "query": "erp relational schema reconciliation transaction audit",
+      "target": "enterprise erp schema mapping ledger audit reconciliation",
+      "tags": ["erp", "schema", "audit"],
+      "stream_id": "beacon-c",
+      "guard_passed": true,
+      "expected_route": true
+    },
+    {
+      "id": "q4-llm-eval",
+      "query": "llm evaluation benchmark recall precision latency grounding",
+      "target": "offline llm retrieval benchmark recall latency evaluator",
+      "tags": ["eval", "llm", "benchmark"],
+      "stream_id": "beacon-d",
+      "guard_passed": true,
+      "expected_route": true
+    },
+    {
+      "id": "q5-compliance-audit",
+      "query": "privacy compliance audit log cryptographic verification",
+      "target": "regulatory privacy audit log integrity verification pipeline",
+      "tags": ["compliance", "privacy", "audit"],
+      "stream_id": "beacon-a",
+      "guard_passed": true,
+      "expected_route": true
+    },
+    {
+      "id": "q6-semantic-relevant-no-tls",
+      "query": "hybrid retrieval pgvector embeddings reranking sql corpus",
+      "target": "pgvector hybrid semantic retrieval reranker sql index cluster",
+      "tags": ["rag", "pgvector", "retrieval"],
+      "stream_id": "s6",
+      "guard_passed": false,
+      "expected_route": false
+    },
+    {
+      "id": "q7-semantic-relevant-no-quorum",
+      "query": "enterprise kubernetes fargate cluster telemetry monitoring",
+      "target": "managed kubernetes container cluster observability telemetry service",
+      "tags": ["cloud", "kubernetes", "telemetry"],
+      "stream_id": "s5",
+      "guard_passed": false,
+      "expected_route": false
+    },
+    {
+      "id": "q8-cross-domain-coffee",
+      "query": "hybrid retrieval pgvector embeddings reranking sql corpus",
+      "target": "artisan espresso coffee bean roasting subscription box",
+      "tags": ["coffee", "food"],
+      "stream_id": "beacon-a",
+      "guard_passed": true,
+      "expected_route": false
+    },
+    {
+      "id": "q9-cross-domain-automotive",
+      "query": "erp relational schema reconciliation transaction audit",
+      "target": "sports car suspension tuning ceramic brake calipers",
+      "tags": ["automotive", "brakes"],
+      "stream_id": "beacon-c",
+      "guard_passed": true,
+      "expected_route": false
+    },
+    {
+      "id": "q10-semantic-relevant-stale-breach",
+      "query": "llm evaluation benchmark recall precision latency grounding",
+      "target": "offline llm retrieval benchmark recall latency evaluator",
+      "tags": ["eval", "llm", "benchmark"],
+      "stream_id": "s9",
+      "guard_passed": false,
+      "expected_route": false
+    }
+  ]
+}
