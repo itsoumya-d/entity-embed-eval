@@ -664,6 +664,19 @@ Measured on the fixed 12-case benchmark (`pytest -v tests/test_credit_agent_rout
 
 ---
 
+### Client-Side IM Sequence Reconciliation & Real-Time RTC QoS (`entity_embed_eval/rtc_im_sync.py`)
+
+After this, mobile and client infrastructure teams can reconcile out-of-order and retried IM frames deterministically on-device, enforce real-time Voice/Video QoS downgrade thresholds (RTT, jitter, packet loss), and verify both via one command (`python3 -m entity_embed_eval.rtc_im_sync`).
+
+Measured on the fixed 12-case suite (`pytest -v tests/test_rtc_im_sync.py` -> `6/6` passing, `python3 -m entity_embed_eval.rtc_im_sync`):
+- Naive unguarded append baseline: **`2 / 12` (`0.1667`)**
+- Reconciled `reconcile_im_and_rtc` + `evaluate_rtc_qos`: **`12 / 12` (`1.0000`)**
+
+#### Limits
+- Reconciles typed conversation message frames and real-time session telemetry via injected local `store_writer` callbacks in process rather than driving WebRTC native media sockets or SQLite C FFI directly.
+
+---
+
 ## 5. Card Spend Control Guard Integration
 
 Together, `entity-embed-eval` and `card-spend-control-guard` score financial/spend entities with calibrated embeddings and gate settlement on double-entry ledger verification via `integrations/card-spend-control-guard/` (`baseline=5/12 -> gated=12/12`, `rows_in = 7 out + 5 rejected`).

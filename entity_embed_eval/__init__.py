@@ -177,6 +177,16 @@ from .credit_agent_router import (
     evaluate_credit_agent_request,
     run_credit_agent_benchmark,
 )
+from .rtc_im_sync import (
+    ClientSyncReport,
+    ImMessage,
+    ImRtcEvalSummary,
+    ImSyncStorageError,
+    RtcCallTelemetry,
+    evaluate_rtc_qos,
+    reconcile_im_and_rtc,
+    run_im_rtc_eval_benchmark,
+)
 from .cli import main as cli_main
 
 __all__ = [
@@ -328,4 +338,12 @@ __all__ = [
     "MarketCreditPolicy",
     "evaluate_credit_agent_request",
     "run_credit_agent_benchmark",
+    "ClientSyncReport",
+    "ImMessage",
+    "ImRtcEvalSummary",
+    "ImSyncStorageError",
+    "RtcCallTelemetry",
+    "evaluate_rtc_qos",
+    "reconcile_im_and_rtc",
+    "run_im_rtc_eval_benchmark",
 ]
