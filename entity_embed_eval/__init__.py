@@ -188,6 +188,13 @@ from .rtc_im_sync import (
     run_im_rtc_eval_benchmark,
 )
 from .cli import main as cli_main
+from .cost_router_eval import (
+    ModelEndpoint,
+    ModelRoutingError,
+    RoutingStep,
+    evaluate_routing_suite,
+    route_step,
+)
 
 __all__ = [
     "Entity",
@@ -346,4 +353,9 @@ __all__ = [
     "evaluate_rtc_qos",
     "reconcile_im_and_rtc",
     "run_im_rtc_eval_benchmark",
+    "ModelEndpoint",
+    "ModelRoutingError",
+    "RoutingStep",
+    "evaluate_routing_suite",
+    "route_step",
 ]
