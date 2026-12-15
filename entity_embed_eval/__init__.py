@@ -204,6 +204,13 @@ from .cost_router_eval import (
     evaluate_routing_suite,
     route_step,
 )
+from .vllm_inference_lab import (
+    InferenceLabError,
+    ServingLabConfig,
+    ServingLabReport,
+    evaluate_vllm_serving_config,
+    run_inference_lab_suite,
+)
 
 __all__ = [
     "Entity",
@@ -374,4 +381,9 @@ __all__ = [
     "TestSuiteGateError",
     "evaluate_release_test_suite_benchmark",
     "evaluate_test_plan",
+    "InferenceLabError",
+    "ServingLabConfig",
+    "ServingLabReport",
+    "evaluate_vllm_serving_config",
+    "run_inference_lab_suite",
 ]

@@ -757,7 +757,21 @@ pytest -v tests/test_certiflow_ai_integration.py
 ### Limits
 - Invokes `certiflow-ai` over its HTTP/JSON verification interface (or an injected test transport) rather than duplicating rule-engine logic inside `entity-embed-eval`.
 
-## 9. License
+## 9. vLLM Inference Lab & KV-Cache Capacity Evaluator
+
+`evaluate_vllm_serving_config` (`entity_embed_eval/vllm_inference_lab.py`) teaches and verifies production vLLM serving tradeoffs across KV-cache byte budgets (`2 * layers * kv_heads * head_dim * kv_bytes`), prefix caching, continuous batching, and TTFT/TPOT latency SLAs with secret redaction on runtime probe errors.
+
+```bash
+python3 -m entity_embed_eval.vllm_inference_lab --eval
+pytest -v tests/test_vllm_inference_lab.py
+```
+
+Measured with `python3 -m entity_embed_eval.vllm_inference_lab --eval`: weight-only sizing baseline **`5 / 12` deployable scenarios accurate** -> **`12 / 12` scenarios accurate** (`deployable_count=5, blocked_count=7`).
+
+### Limits
+- Models KV-cache headroom and latency SLAs deterministically in process (or via injected `runtime_probe` callbacks) rather than launching live CUDA/GPU inference servers during CI.
+
+## 10. License
 
 MIT
 
