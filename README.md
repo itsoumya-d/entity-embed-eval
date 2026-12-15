@@ -745,7 +745,19 @@ Measured with `python3 -m entity_embed_eval.release_test_suite --eval`: naive pa
 ### Limits
 - Evaluates caller-supplied outcomes or dependency-injected `suite_runner` callbacks deterministically in process rather than launching external Playwright browser processes or Postman CLI runners.
 
-## 8. License
+## 8. Integration: `entity-embed-eval` + `certiflow-ai`
+
+Together, `entity-embed-eval` (`RepresentationEngine`) and `certiflow-ai` (`POST /api/verify/compliance`) filter out cross-domain embedding drift, PII exposure, restricted jurisdictions, and missing regulatory controls before entity retrieval batches go to production (`5/12` similarity-only baseline -> `12/12` governed decisions).
+
+```bash
+python3 integrations/certiflow-ai/example.py
+pytest -v tests/test_certiflow_ai_integration.py
+```
+
+### Limits
+- Invokes `certiflow-ai` over its HTTP/JSON verification interface (or an injected test transport) rather than duplicating rule-engine logic inside `entity-embed-eval`.
+
+## 9. License
 
 MIT
 
