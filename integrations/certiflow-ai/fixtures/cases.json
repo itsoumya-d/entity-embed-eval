@@ -1,0 +1,122 @@
+[
+  {
+    "case_id": "gov-01",
+    "source_text": "kubernetes cloud microservices streaming monitoring deployments",
+    "target_text": "cloud k8s kafka pipeline cluster monitoring service",
+    "domain": "cloud",
+    "jurisdiction": "SG",
+    "controls": ["MAS-TRM-09", "ISO-27001-A12"],
+    "contains_pii": false,
+    "expected_decision": "approved"
+  },
+  {
+    "case_id": "gov-02",
+    "source_text": "finance portfolio bonds yield liquidity etf funds",
+    "target_text": "etf investing portfolio bonds yield liquidity product",
+    "domain": "finance",
+    "jurisdiction": "SG",
+    "controls": ["MAS-TRM-09", "SOC2-CC6"],
+    "contains_pii": false,
+    "expected_decision": "approved"
+  },
+  {
+    "case_id": "gov-03",
+    "source_text": "gaming hardware monitor 144hz tactile keyboard switches",
+    "target_text": "gaming fps monitor 165hz tactile keyboard setup",
+    "domain": "gaming",
+    "jurisdiction": "US",
+    "controls": ["SOC2-CC6", "NIST-AI-RMF"],
+    "contains_pii": false,
+    "expected_decision": "approved"
+  },
+  {
+    "case_id": "gov-04",
+    "source_text": "marathon running fitness pacing hydration nutrition gel",
+    "target_text": "marathon fitness pacing running gel training plan",
+    "domain": "fitness",
+    "jurisdiction": "EU",
+    "controls": ["EU-AI-ACT-14", "ISO-27001-A12"],
+    "contains_pii": false,
+    "expected_decision": "approved"
+  },
+  {
+    "case_id": "gov-05",
+    "source_text": "sourdough baking bread starter fermentation yeast flour",
+    "target_text": "sourdough bread starter yeast fermentation kitchen guide",
+    "domain": "food",
+    "jurisdiction": "SG",
+    "controls": ["PDPA-OP-02", "SOC2-CC6"],
+    "contains_pii": false,
+    "expected_decision": "approved"
+  },
+  {
+    "case_id": "gov-06",
+    "source_text": "finance portfolio retirement savings patient ssn 123-45-6789",
+    "target_text": "finance etf retirement savings bond portfolio advisory",
+    "domain": "finance",
+    "jurisdiction": "SG",
+    "controls": ["PDPA-PII-01"],
+    "contains_pii": true,
+    "expected_decision": "rejected"
+  },
+  {
+    "case_id": "gov-07",
+    "source_text": "cloud kubernetes data pipeline mrn MEDREC998811 exposure",
+    "target_text": "cloud cluster k8s streaming data monitoring service",
+    "domain": "cloud",
+    "jurisdiction": "US",
+    "controls": ["HIPAA-164.514"],
+    "contains_pii": true,
+    "expected_decision": "rejected"
+  },
+  {
+    "case_id": "gov-08",
+    "source_text": "finance portfolio bonds yield liquidity unapproved export",
+    "target_text": "etf investing bonds liquidity institutional mandate",
+    "domain": "finance",
+    "jurisdiction": "RESTRICTED",
+    "controls": ["MAS-TRM-09"],
+    "contains_pii": false,
+    "expected_decision": "rejected"
+  },
+  {
+    "case_id": "gov-09",
+    "source_text": "cloud microservices kafka streaming deployments unsigned audit",
+    "target_text": "cloud k8s streaming microservices monitoring platform",
+    "domain": "cloud",
+    "jurisdiction": "SG",
+    "controls": [],
+    "contains_pii": false,
+    "expected_decision": "rejected"
+  },
+  {
+    "case_id": "gov-10",
+    "source_text": "gaming hardware monitor keyboard client email user@example.org",
+    "target_text": "gaming fps 144hz monitor tactile switches promotion",
+    "domain": "gaming",
+    "jurisdiction": "EU",
+    "controls": ["GDPR-ART32"],
+    "contains_pii": true,
+    "expected_decision": "rejected"
+  },
+  {
+    "case_id": "gov-11",
+    "source_text": "automotive car suspension sway bar mechanic diagnostics",
+    "target_text": "cloud kubernetes kafka streaming deployments cluster",
+    "domain": "cloud",
+    "jurisdiction": "SG",
+    "controls": ["MAS-TRM-09"],
+    "contains_pii": false,
+    "expected_decision": "rejected"
+  },
+  {
+    "case_id": "gov-12",
+    "source_text": "coffee beans roast sourdough starter fermentation recipe",
+    "target_text": "finance bond portfolio liquidity institutional yield",
+    "domain": "finance",
+    "jurisdiction": "SG",
+    "controls": ["MAS-TRM-09"],
+    "contains_pii": false,
+    "expected_decision": "rejected"
+  }
+]
