@@ -731,7 +731,21 @@ Measured with `python3 -m entity_embed_eval.cost_router_eval --eval`: naive chea
 ### Limits
 - Routes over caller-supplied or callback-probed endpoint metrics in memory rather than dispatching live vLLM HTTP inference calls.
 
-## 7. License
+## 7. Release Test Plan & Suite Quality Gate
+
+`evaluate_test_plan` (`entity_embed_eval/release_test_suite.py`) enforces multi-phase release quality gates across `functional`, `integration`, `regression`, and `acceptance` test plans covering `pytest`, `playwright`, `postman`, and `unit` automation suites, blocking releases on missing required suites, failing or quarantined critical cases, latency SLA breaches, or runner failures while aggregating root-cause defect counts.
+
+```bash
+python3 -m entity_embed_eval.release_test_suite --eval
+pytest -v tests/test_release_test_suite.py
+```
+
+Measured with `python3 -m entity_embed_eval.release_test_suite --eval`: naive pass-only baseline **`8 / 12` scenarios correct** -> **`12 / 12` scenarios correct** (`6/6` tests passing in `tests/test_release_test_suite.py`).
+
+### Limits
+- Evaluates caller-supplied outcomes or dependency-injected `suite_runner` callbacks deterministically in process rather than launching external Playwright browser processes or Postman CLI runners.
+
+## 8. License
 
 MIT
 

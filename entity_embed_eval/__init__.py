@@ -187,6 +187,15 @@ from .rtc_im_sync import (
     reconcile_im_and_rtc,
     run_im_rtc_eval_benchmark,
 )
+from .release_test_suite import (
+    ReleaseTestPlan,
+    SuiteOutcome,
+    TestCaseSpec,
+    TestPlanReport,
+    TestSuiteGateError,
+    evaluate_release_test_suite_benchmark,
+    evaluate_test_plan,
+)
 from .cli import main as cli_main
 from .cost_router_eval import (
     ModelEndpoint,
@@ -358,4 +367,11 @@ __all__ = [
     "RoutingStep",
     "evaluate_routing_suite",
     "route_step",
+    "ReleaseTestPlan",
+    "SuiteOutcome",
+    "TestCaseSpec",
+    "TestPlanReport",
+    "TestSuiteGateError",
+    "evaluate_release_test_suite_benchmark",
+    "evaluate_test_plan",
 ]
