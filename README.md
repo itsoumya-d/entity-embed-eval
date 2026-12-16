@@ -782,7 +782,12 @@ pytest -v tests/test_matter_workflow_poc.py
 
 Measured with `python3 -m entity_embed_eval.matter_workflow_poc --eval`: unguarded rollout baseline **`5 / 12` scenarios safe** -> **`12 / 12` scenarios safe** (`6/6` tests passing in `tests/test_matter_workflow_poc.py`). Limits: evaluates normalized matter text and injected connector callbacks offline rather than invoking external DMS/SSO tenants directly.
 
-## 11. License
+## 11. Integration: `entity-embed-eval` + `commerce-erp-sync`
+
+Together, `entity-embed-eval` (`RepresentationEngine`) and `commerce-erp-sync` (`POST /api/v1/affiliate/sales`, `GET /api/v1/affiliate/creators/{creator_id}/summary`) filter out off-topic or refunded creator conversions before commission ledger settlement (`6/10` un-gated -> `10/10` semantic-gated).
+Run end-to-end: `python3 integrations/commerce-erp-sync/example.py` (`pytest -v tests/test_commerce_erp_sync_integration.py`).
+
+## 12. License
 
 MIT
 
