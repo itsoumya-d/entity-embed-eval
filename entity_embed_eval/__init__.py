@@ -211,6 +211,16 @@ from .vllm_inference_lab import (
     evaluate_vllm_serving_config,
     run_inference_lab_suite,
 )
+from .matter_workflow_poc import (
+    ClientRolloutSpec,
+    MatterDocumentTask,
+    MatterRolloutEvalSummary,
+    MatterRolloutReport,
+    MatterWorkflowError,
+    SecurityPostureCheck,
+    evaluate_matter_rollout_suite,
+    validate_matter_workflow,
+)
 
 __all__ = [
     "Entity",
@@ -386,4 +396,12 @@ __all__ = [
     "ServingLabReport",
     "evaluate_vllm_serving_config",
     "run_inference_lab_suite",
+    "ClientRolloutSpec",
+    "MatterDocumentTask",
+    "MatterRolloutEvalSummary",
+    "MatterRolloutReport",
+    "MatterWorkflowError",
+    "SecurityPostureCheck",
+    "evaluate_matter_rollout_suite",
+    "validate_matter_workflow",
 ]

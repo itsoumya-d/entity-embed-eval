@@ -771,7 +771,18 @@ Measured with `python3 -m entity_embed_eval.vllm_inference_lab --eval`: weight-o
 ### Limits
 - Models KV-cache headroom and latency SLAs deterministically in process (or via injected `runtime_probe` callbacks) rather than launching live CUDA/GPU inference servers during CI.
 
-## 10. License
+## 10. Matter Intake, Redlining & Security Rollout Gate
+
+`validate_matter_workflow` (`entity_embed_eval/matter_workflow_poc.py`) validates client deployment readiness across document review, intake, drafting, form filling, and redlining stages using `RepresentationEngine` semantic similarity grounding alongside IT/security posture controls (SSO, RBAC scope, encryption at rest, PII redaction) and secret-redacted connector probes.
+
+```bash
+python3 -m entity_embed_eval.matter_workflow_poc --eval
+pytest -v tests/test_matter_workflow_poc.py
+```
+
+Measured with `python3 -m entity_embed_eval.matter_workflow_poc --eval`: unguarded rollout baseline **`5 / 12` scenarios safe** -> **`12 / 12` scenarios safe** (`6/6` tests passing in `tests/test_matter_workflow_poc.py`). Limits: evaluates normalized matter text and injected connector callbacks offline rather than invoking external DMS/SSO tenants directly.
+
+## 11. License
 
 MIT
 
