@@ -221,6 +221,16 @@ from .matter_workflow_poc import (
     evaluate_matter_rollout_suite,
     validate_matter_workflow,
 )
+from .compression_healing import (
+    CompressedMatrixResult,
+    CompressionConfig,
+    CompressionEvalSummary,
+    CompressionHealingError,
+    compress_and_heal_vectors,
+    evaluate_compression_and_healing,
+    get_default_compression_eval_pairs,
+    run_compression_healing_eval,
+)
 
 __all__ = [
     "Entity",
@@ -404,4 +414,12 @@ __all__ = [
     "SecurityPostureCheck",
     "evaluate_matter_rollout_suite",
     "validate_matter_workflow",
+    "CompressedMatrixResult",
+    "CompressionConfig",
+    "CompressionEvalSummary",
+    "CompressionHealingError",
+    "compress_and_heal_vectors",
+    "evaluate_compression_and_healing",
+    "get_default_compression_eval_pairs",
+    "run_compression_healing_eval",
 ]

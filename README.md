@@ -787,7 +787,32 @@ Measured with `python3 -m entity_embed_eval.matter_workflow_poc --eval`: unguard
 Together, `entity-embed-eval` (`RepresentationEngine`) and `commerce-erp-sync` (`POST /api/v1/affiliate/sales`, `GET /api/v1/affiliate/creators/{creator_id}/summary`) filter out off-topic or refunded creator conversions before commission ledger settlement (`6/10` un-gated -> `10/10` semantic-gated).
 Run end-to-end: `python3 integrations/commerce-erp-sync/example.py` (`pytest -v tests/test_commerce_erp_sync_integration.py`).
 
-## 12. License
+## 12. Post-Compression Model Quantization & Healing Evaluator
+
+`evaluate_compression_and_healing` (`entity_embed_eval/compression_healing.py`) benchmarks post-compression quality degradation and recovery on dense semantic representations: comparing naive global-scale 2/3/4-bit quantization and magnitude pruning against percentile outlier-clipped quantization with deterministic power-iteration low-rank residual adapters (`rank=r`) and L2 re-normalization, tracking accuracy, F1, cosine fidelity, and exact packed byte footprint (`4.27x` compression).
+
+```python
+from entity_embed_eval import CompressionConfig, RepresentationEngine, evaluate_compression_and_healing, get_default_compression_eval_pairs
+
+summary = evaluate_compression_and_healing(
+    RepresentationEngine(dim=64, calibrated=True),
+    get_default_compression_eval_pairs(),
+    CompressionConfig(bits=2, prune_ratio=0.90, healing_rank=6, similarity_threshold=0.38),
+)
+print(summary.naive_accuracy, "->", summary.healed_accuracy, f"({summary.compression_ratio}x smaller)")
+```
+
+```bash
+python3 -m entity_embed_eval.compression_healing --eval
+pytest -v tests/test_compression_healing.py
+```
+
+Measured with `python3 -m entity_embed_eval.compression_healing --eval` across the 12-pair outlier-heavy eval fixture (`6144` -> `1440` bytes, `4.27x` compression): naive 2-bit quantization + pruning baseline **`9 / 12` (`0.7500` accuracy, `0.6667` F1, `0.6774` cosine fidelity)** -> outlier-clipped + rank-6 residual healed **`12 / 12` (`1.0000` accuracy, `1.0000` F1, `0.9442` cosine fidelity)** (`6/6` tests passing in `tests/test_compression_healing.py`).
+
+### Limits
+- Models post-compression quantization, pruning distortion, and pure-Python power-iteration residual healing on dense representation matrices (and injected `calibration_probe` callbacks) rather than executing live GPU CUDA kernels or full transformer weight checkpoint exports directly inside CI.
+
+## 13. License
 
 MIT
 
