@@ -812,7 +812,17 @@ Measured with `python3 -m entity_embed_eval.compression_healing --eval` across t
 ### Limits
 - Models post-compression quantization, pruning distortion, and pure-Python power-iteration residual healing on dense representation matrices (and injected `calibration_probe` callbacks) rather than executing live GPU CUDA kernels or full transformer weight checkpoint exports directly inside CI.
 
-## 13. License
+## 13. Kubernetes Workload & Microservice Diagnostics (`entity_embed_eval.k8s_workload_diagnostics`)
+
+Validates Deployment replica counts, Pod runtime phases/reasons (`CrashLoopBackOff`, `OOMKilled`, `ImagePullBackOff`), restart-churn thresholds, Service-to-Pod label selectors, Ingress backend routes, health probes, memory request/limit bounds, and optional `cluster_probe` reachability checks (`diagnose_workload_rollout`).
+
+```bash
+python3 -m entity_embed_eval.k8s_workload_diagnostics --eval && pytest -v tests/test_k8s_workload_diagnostics.py
+```
+
+Measured with `python3 -m entity_embed_eval.k8s_workload_diagnostics --eval` across 12 rollout cases: naive replica-count check **`5 / 12` (`0.4167`)** -> `diagnose_workload_rollout` **`12 / 12` (`1.0000`)** (`6/6` tests passing in `tests/test_k8s_workload_diagnostics.py`). Limits: evaluates declarative workload snapshots and injected `cluster_probe` callbacks rather than calling a live Kubernetes API server during CI.
+
+## 14. License
 
 MIT
 

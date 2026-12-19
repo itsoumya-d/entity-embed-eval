@@ -221,6 +221,15 @@ from .matter_workflow_poc import (
     evaluate_matter_rollout_suite,
     validate_matter_workflow,
 )
+from .k8s_workload_diagnostics import (
+    ClusterProbeError,
+    K8sWorkloadError,
+    K8sWorkloadSpec,
+    PodStatusSpec,
+    WorkloadDiagnosticReport,
+    diagnose_workload_rollout,
+    run_k8s_diagnostics_eval,
+)
 from .compression_healing import (
     CompressedMatrixResult,
     CompressionConfig,
@@ -422,4 +431,11 @@ __all__ = [
     "evaluate_compression_and_healing",
     "get_default_compression_eval_pairs",
     "run_compression_healing_eval",
+    "ClusterProbeError",
+    "K8sWorkloadError",
+    "K8sWorkloadSpec",
+    "PodStatusSpec",
+    "WorkloadDiagnosticReport",
+    "diagnose_workload_rollout",
+    "run_k8s_diagnostics_eval",
 ]
