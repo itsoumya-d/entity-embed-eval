@@ -822,7 +822,12 @@ python3 -m entity_embed_eval.k8s_workload_diagnostics --eval && pytest -v tests/
 
 Measured with `python3 -m entity_embed_eval.k8s_workload_diagnostics --eval` across 12 rollout cases: naive replica-count check **`5 / 12` (`0.4167`)** -> `diagnose_workload_rollout` **`12 / 12` (`1.0000`)** (`6/6` tests passing in `tests/test_k8s_workload_diagnostics.py`). Limits: evaluates declarative workload snapshots and injected `cluster_probe` callbacks rather than calling a live Kubernetes API server during CI.
 
-## 14. License
+## 14. Integration: `entity-embed-eval` + `hiring-ops-sentinel`
+
+Together, `entity-embed-eval` and `hiring-ops-sentinel` pair calibrated entity-match similarity scoring with `hiring-ops-sentinel`'s CLI reading guard (`fresh`, `silent`, `late`, `garbage`) so stalled, late, or malformed match scores are quarantined before downstream intake (`8/12` naive threshold -> `12/12` sentinel-gated across the 12-case fixture).
+Run end-to-end: `python3 integrations/hiring-ops-sentinel/example.py --sentinel-dir ../hiring-ops-sentinel` (`pytest -v tests/test_hiring_ops_sentinel_integration.py`).
+
+## 15. License
 
 MIT
 

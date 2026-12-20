@@ -1,0 +1,113 @@
+[
+  {
+    "id": "p-01",
+    "candidate_id": "c-01",
+    "source_text": "kubernetes microservices cloud pipeline monitoring deployments streaming data",
+    "target_text": "kubernetes cluster cloud pipeline monitoring kafka deployments",
+    "received_at_ms": 1000,
+    "responded_at_ms": 1400,
+    "expected_decision": "accepted"
+  },
+  {
+    "id": "p-02",
+    "candidate_id": "c-02",
+    "source_text": "etf investing portfolio retirement bonds yield liquidity savings",
+    "target_text": "portfolio investing etf funds bonds retirement savings",
+    "received_at_ms": 1000,
+    "responded_at_ms": 1850,
+    "expected_decision": "accepted"
+  },
+  {
+    "id": "p-03",
+    "candidate_id": "c-03",
+    "source_text": "gaming fps monitor 144hz mechanical keyboard switches tactile response",
+    "target_text": "gaming monitor 165hz keyboard switches tactile screen response",
+    "received_at_ms": 1000,
+    "responded_at_ms": 2000,
+    "expected_decision": "accepted"
+  },
+  {
+    "id": "p-04",
+    "candidate_id": "c-04",
+    "source_text": "sourdough bread baking starter fermentation yeast flour",
+    "target_text": "kubernetes cluster cloud microservices devops deployments",
+    "received_at_ms": 1000,
+    "responded_at_ms": 1300,
+    "expected_decision": "quarantined"
+  },
+  {
+    "id": "p-05",
+    "candidate_id": "c-05",
+    "source_text": "marathon running fitness pacing nutrition gel training",
+    "target_text": "etf investing portfolio bonds retirement liquidity",
+    "received_at_ms": 1000,
+    "responded_at_ms": 1450,
+    "expected_decision": "quarantined"
+  },
+  {
+    "id": "p-06",
+    "candidate_id": "c-06",
+    "source_text": "kubernetes microservices cloud pipeline monitoring deployments",
+    "target_text": "kubernetes cluster cloud pipeline monitoring kafka",
+    "received_at_ms": 1000,
+    "responded_at_ms": null,
+    "score_override": null,
+    "expected_decision": "quarantined"
+  },
+  {
+    "id": "p-07",
+    "candidate_id": "c-07",
+    "source_text": "kubernetes microservices cloud pipeline monitoring deployments",
+    "target_text": "kubernetes cluster cloud pipeline monitoring kafka",
+    "received_at_ms": 1000,
+    "responded_at_ms": 3400,
+    "expected_decision": "quarantined"
+  },
+  {
+    "id": "p-08",
+    "candidate_id": "c-08",
+    "source_text": "etf investing portfolio retirement bonds yield liquidity",
+    "target_text": "portfolio investing etf funds bonds retirement",
+    "received_at_ms": 1000,
+    "responded_at_ms": 12500,
+    "expected_decision": "quarantined"
+  },
+  {
+    "id": "p-09",
+    "candidate_id": "c-09",
+    "source_text": "gaming fps monitor 144hz keyboard switches tactile",
+    "target_text": "gaming monitor 165hz keyboard switches response",
+    "received_at_ms": 1000,
+    "responded_at_ms": 1100,
+    "score_override": 250,
+    "expected_decision": "quarantined"
+  },
+  {
+    "id": "p-10",
+    "candidate_id": "c-10",
+    "source_text": "gaming fps monitor 144hz keyboard switches tactile",
+    "target_text": "gaming monitor 165hz keyboard switches response",
+    "received_at_ms": 1000,
+    "responded_at_ms": 900,
+    "expected_decision": "quarantined"
+  },
+  {
+    "id": "p-11",
+    "candidate_id": "c-11",
+    "source_text": "etf investing portfolio retirement bonds yield liquidity",
+    "target_text": "portfolio investing etf funds bonds retirement",
+    "received_at_ms": 1000,
+    "responded_at_ms": 1150,
+    "score_override": "88",
+    "expected_decision": "quarantined"
+  },
+  {
+    "id": "p-12",
+    "candidate_id": "c-12",
+    "source_text": "sourdough bread baking starter fermentation yeast flour",
+    "target_text": "bread baking starter fermentation yeast sourdough flour",
+    "received_at_ms": 1000,
+    "responded_at_ms": 1600,
+    "expected_decision": "accepted"
+  }
+]
