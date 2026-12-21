@@ -22,6 +22,15 @@ from .feature_transforms import (
     validate_serving_config,
 )
 from .credit_agent_router import CreditAgentError, CreditAgentRequest, evaluate_credit_agent_request
+from .intake_classifier_eval import (
+    BoardWritePolicy,
+    InboundMessage,
+    IntakeConfigError,
+    IntakeDependencyError,
+    OAuthServiceContext,
+    classify_and_route_intake,
+    run_intake_classifier_eval,
+)
 
 app = FastAPI(
     title="Entity Representation & Embedding Evaluation API",
@@ -255,4 +264,37 @@ def credit_agent_evaluate(req: CreditAgentPayload) -> Dict[str, Any]:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except CreditAgentError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+class IntakeClassifyPayload(BaseModel):
+    message_id: str
+    sender: str
+    subject: str
+    body: str
+    target_board: str
+    target_column: str
+    operation: str = "upsert_item"
+
+
+@app.post("/intake/classify")
+def intake_classify(req: IntakeClassifyPayload) -> Dict[str, Any]:
+    try:
+        auth = OAuthServiceContext("svc-intake-bot", ("boards:write", "tickets:classify"), 900)
+        pol = BoardWritePolicy(("grant_ops", "ip_filings"), ("triage", "urgent", "review"))
+        res = classify_and_route_intake(
+            InboundMessage(req.message_id, req.sender, req.subject, req.body, req.target_board, req.target_column, req.operation),
+            auth,
+            pol,
+            engine=engine,
+        )
+        return {**res.__dict__, "guardrail_reasons": list(res.guardrail_reasons)}
+    except IntakeConfigError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except IntakeDependencyError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.post("/intake/evaluate")
+def intake_evaluate() -> Dict[str, Any]:
+    return run_intake_classifier_eval()
 
