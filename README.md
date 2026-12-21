@@ -837,7 +837,17 @@ python3 -m entity_embed_eval.intake_classifier_eval && pytest -v tests/test_inta
 
 Measured with `python3 -m entity_embed_eval.intake_classifier_eval` across 12 cases: keyword-only baseline **`6 / 12` (`0.5000`)** -> `classify_and_route_intake` **`12 / 12` (`1.0000`)** in `2.521 ms` (`6/6` tests passing). Limits: scores against fixed prototype descriptions with synchronous `board_writer` callbacks rather than calling live GraphQL board APIs or remote email providers.
 
-## 16. License
+## 16. Multi-Cloud Enterprise Agent Deployment Verifier (`entity_embed_eval.enterprise_agent_deploy`)
+
+`validate_agent_deployment` and `run_enterprise_deploy_eval` verify enterprise AI agent deployments across AWS, Azure, and GCP: VPC isolation, multi-LLM fallback endpoints, vault/secret-manager URIs, tracing, MCP tool allowlists, HITL gates for high-risk tools, eval score thresholds, `RepresentationEngine` policy-drift similarity, and secret-safe `cloud_probe` health checks.
+
+```bash
+python3 -m entity_embed_eval.enterprise_agent_deploy --eval && pytest -v tests/test_enterprise_agent_deploy.py
+```
+
+Measured with `python3 -m entity_embed_eval.enterprise_agent_deploy --eval` across 12 fixed scenarios: provider-only baseline **`4 / 12` (`0.3333`)** -> `validate_agent_deployment` **`12 / 12` (`1.0000`)** in `1.641 ms` (`7/7` tests passing). Limits: validates declarative deployment specs and injected `cloud_probe` callbacks rather than calling live AWS/Azure/GCP control planes during CI.
+
+## 17. License
 
 MIT
 

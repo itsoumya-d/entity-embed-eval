@@ -240,6 +240,16 @@ from .intake_classifier_eval import (
     classify_and_route_intake,
     run_intake_classifier_eval,
 )
+from .enterprise_agent_deploy import (
+    AgentDeploymentSpec,
+    CloudTarget,
+    DeploymentEvalSummary,
+    DeploymentReadinessReport,
+    DeploymentValidationError,
+    ModelEndpointSpec,
+    run_enterprise_deploy_eval,
+    validate_agent_deployment,
+)
 from .compression_healing import (
     CompressedMatrixResult,
     CompressionConfig,
@@ -456,4 +466,12 @@ __all__ = [
     "OAuthServiceContext",
     "classify_and_route_intake",
     "run_intake_classifier_eval",
+    "AgentDeploymentSpec",
+    "CloudTarget",
+    "DeploymentEvalSummary",
+    "DeploymentReadinessReport",
+    "DeploymentValidationError",
+    "ModelEndpointSpec",
+    "run_enterprise_deploy_eval",
+    "validate_agent_deployment",
 ]
