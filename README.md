@@ -827,7 +827,17 @@ Measured with `python3 -m entity_embed_eval.k8s_workload_diagnostics --eval` acr
 Together, `entity-embed-eval` and `hiring-ops-sentinel` pair calibrated entity-match similarity scoring with `hiring-ops-sentinel`'s CLI reading guard (`fresh`, `silent`, `late`, `garbage`) so stalled, late, or malformed match scores are quarantined before downstream intake (`8/12` naive threshold -> `12/12` sentinel-gated across the 12-case fixture).
 Run end-to-end: `python3 integrations/hiring-ops-sentinel/example.py --sentinel-dir ../hiring-ops-sentinel` (`pytest -v tests/test_hiring_ops_sentinel_integration.py`).
 
-## 15. License
+## 15. OAuth-Guarded Intake Classifier & Board Write Evaluator (`entity_embed_eval.intake_classifier_eval`)
+
+`classify_and_route_intake`, `run_intake_classifier_eval`, and FastAPI routes (`POST /intake/classify`, `POST /intake/evaluate`) classify inbound emails using `RepresentationEngine` cosine similarity (`ip_disclosure`, `grant_milestone`, `commercial_license`), verify OAuth scope and positive token TTL, enforce allowlisted boards/columns and strict no-delete operation guards, route low-confidence items to human review, and emit SHA-256 `ticket_digest` audit receipts.
+
+```bash
+python3 -m entity_embed_eval.intake_classifier_eval && pytest -v tests/test_intake_classifier_eval.py
+```
+
+Measured with `python3 -m entity_embed_eval.intake_classifier_eval` across 12 cases: keyword-only baseline **`6 / 12` (`0.5000`)** -> `classify_and_route_intake` **`12 / 12` (`1.0000`)** in `2.521 ms` (`6/6` tests passing). Limits: scores against fixed prototype descriptions with synchronous `board_writer` callbacks rather than calling live GraphQL board APIs or remote email providers.
+
+## 16. License
 
 MIT
 

@@ -230,6 +230,16 @@ from .k8s_workload_diagnostics import (
     diagnose_workload_rollout,
     run_k8s_diagnostics_eval,
 )
+from .intake_classifier_eval import (
+    BoardWritePolicy,
+    InboundMessage,
+    IntakeConfigError,
+    IntakeDependencyError,
+    IntakeRouteDecision,
+    OAuthServiceContext,
+    classify_and_route_intake,
+    run_intake_classifier_eval,
+)
 from .compression_healing import (
     CompressedMatrixResult,
     CompressionConfig,
@@ -438,4 +448,12 @@ __all__ = [
     "WorkloadDiagnosticReport",
     "diagnose_workload_rollout",
     "run_k8s_diagnostics_eval",
+    "BoardWritePolicy",
+    "InboundMessage",
+    "IntakeConfigError",
+    "IntakeDependencyError",
+    "IntakeRouteDecision",
+    "OAuthServiceContext",
+    "classify_and_route_intake",
+    "run_intake_classifier_eval",
 ]
