@@ -1,0 +1,61 @@
+{
+  "workloads": [
+    {
+      "uid": "eval-job-001",
+      "entity_a": {
+        "id": "listing-1",
+        "entity_type": "listing",
+        "text": "2022 electric SUV low mileage full service history London"
+      },
+      "entity_b": {
+        "id": "query-1",
+        "entity_type": "query",
+        "text": "used electric SUV full service history UK"
+      },
+      "admission": {
+        "uid": "eval-job-001",
+        "allowed": true,
+        "status_code": 200,
+        "message": "Restricted PSS profile satisfied"
+      }
+    },
+    {
+      "uid": "eval-job-002",
+      "entity_a": {
+        "id": "listing-2",
+        "entity_type": "listing",
+        "text": "compact hybrid hatchback automatic gearbox"
+      },
+      "entity_b": {
+        "id": "query-2",
+        "entity_type": "query",
+        "text": "kubernetes container network policy YAML"
+      },
+      "admission": {
+        "uid": "eval-job-002",
+        "allowed": true,
+        "status_code": 200,
+        "message": "Restricted PSS profile satisfied"
+      }
+    },
+    {
+      "uid": "eval-job-003",
+      "entity_a": {
+        "id": "listing-3",
+        "entity_type": "listing",
+        "text": "diesel van commercial fleet sale"
+      },
+      "entity_b": {
+        "id": "query-3",
+        "entity_type": "query",
+        "text": "van fleet valuation"
+      },
+      "admission": {
+        "uid": "eval-job-003",
+        "allowed": false,
+        "status_code": 403,
+        "message": "Rejected: privileged container and hostPath volume disallowed"
+      }
+    }
+  ]
+}

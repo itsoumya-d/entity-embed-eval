@@ -82,6 +82,11 @@ pip install -e ".[test]"
 pytest -v
 ```
 
+### `k8s-runtime-admission-guard` Integration
+
+`integrations/k8s-runtime-admission-guard/` consumes public `AdmissionReviewResponse` JSON decisions from [`k8s-runtime-admission-guard`](https://github.com/itsoumya-d/k8s-runtime-admission-guard) (fixture or external CLI — zero copied code), blocks disallowed workloads (`BLOCKED_BY_ADMISSION_GUARD`), and runs `RepresentationEngine` cosine evaluation only on admitted pairs.
+Run end to end: `python3 integrations/k8s-runtime-admission-guard/example.py` (tested by `pytest tests/test_k8s_runtime_admission_guard_integration.py -v`).
+
 ### Python API Usage
 
 ```python
