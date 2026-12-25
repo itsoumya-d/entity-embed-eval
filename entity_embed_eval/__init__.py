@@ -260,6 +260,17 @@ from .compression_healing import (
     get_default_compression_eval_pairs,
     run_compression_healing_eval,
 )
+from .pareto_eval_gate import (
+    AgentConfigMetrics,
+    LiveWindowSnapshot,
+    ParetoEvalError,
+    ParetoSelection,
+    WeeklyGatePolicy,
+    WeeklyGateVerdict,
+    evaluate_weekly_live_gate,
+    run_pareto_eval_suite,
+    select_pareto_config,
+)
 
 __all__ = [
     "Entity",
@@ -474,4 +485,13 @@ __all__ = [
     "ModelEndpointSpec",
     "run_enterprise_deploy_eval",
     "validate_agent_deployment",
+    "AgentConfigMetrics",
+    "LiveWindowSnapshot",
+    "ParetoEvalError",
+    "ParetoSelection",
+    "WeeklyGatePolicy",
+    "WeeklyGateVerdict",
+    "evaluate_weekly_live_gate",
+    "run_pareto_eval_suite",
+    "select_pareto_config",
 ]

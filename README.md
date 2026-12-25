@@ -852,7 +852,17 @@ python3 -m entity_embed_eval.enterprise_agent_deploy --eval && pytest -v tests/t
 
 Measured with `python3 -m entity_embed_eval.enterprise_agent_deploy --eval` across 12 fixed scenarios: provider-only baseline **`4 / 12` (`0.3333`)** -> `validate_agent_deployment` **`12 / 12` (`1.0000`)** in `1.641 ms` (`7/7` tests passing). Limits: validates declarative deployment specs and injected `cloud_probe` callbacks rather than calling live AWS/Azure/GCP control planes during CI.
 
-## 17. License
+## 17. Agent Pareto Selector & Weekly Live-Drift Gate (`entity_embed_eval.pareto_eval_gate`)
+
+`select_pareto_config`, `evaluate_weekly_live_gate`, and `run_pareto_eval_suite` filter agent configurations (`model`, `retrieval`, `prompt_version`) by hard quality/cost/latency/error SLOs, compute the exact non-dominated Pareto frontier, select the normalized L2 knee deterministically, and gate weekly live telemetry snapshots (`promote` / `hold` / `rollback`) with coded errors (`EMPTY_INPUT`, `MALFORMED_SPEC`, `OUT_OF_RANGE`, `LOADER_FAILED`).
+
+```bash
+python3 -m entity_embed_eval.pareto_eval_gate --eval && pytest -v tests/test_pareto_eval_gate.py
+```
+
+Measured with `python3 -m entity_embed_eval.pareto_eval_gate --eval` across 12 fixed scenarios: quality-only baseline **`3 / 12` (`0.2500`)** -> `pareto_eval_gate` **`12 / 12` (`1.0000`)** (`7/7` tests passing). Limits: evaluates aggregated configuration metrics and injected `telemetry_loader` snapshots rather than querying a live telemetry warehouse or running LLM inference inside CI.
+
+## 18. License
 
 MIT
 
