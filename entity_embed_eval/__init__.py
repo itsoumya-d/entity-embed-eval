@@ -271,6 +271,16 @@ from .pareto_eval_gate import (
     run_pareto_eval_suite,
     select_pareto_config,
 )
+from .hybrid_rerank_eval import (
+    HybridRetrievalError,
+    JudgedQuery,
+    RankedDocument,
+    RetrievalEvalReport,
+    default_eval_corpus_and_queries,
+    evaluate_retrieval_suite,
+    hybrid_retrieve_and_rerank,
+    retrieve_dense,
+)
 
 __all__ = [
     "Entity",
@@ -494,4 +504,12 @@ __all__ = [
     "evaluate_weekly_live_gate",
     "run_pareto_eval_suite",
     "select_pareto_config",
+    "HybridRetrievalError",
+    "JudgedQuery",
+    "RankedDocument",
+    "RetrievalEvalReport",
+    "default_eval_corpus_and_queries",
+    "evaluate_retrieval_suite",
+    "hybrid_retrieve_and_rerank",
+    "retrieve_dense",
 ]
