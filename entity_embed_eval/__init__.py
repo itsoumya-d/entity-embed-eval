@@ -300,6 +300,15 @@ from .rag_chunk_pipeline import (
     build_rag_chunks,
     run_rag_pipeline_eval,
 )
+from .chatbot_drift_monitor import (
+    ChatMetricEvent,
+    ChatbotDriftError,
+    DatasetRow,
+    MonitorPolicy,
+    MonitorReport,
+    monitor_chatbot_health,
+    run_chatbot_monitor_eval,
+)
 
 __all__ = [
     "Entity",
@@ -546,4 +555,11 @@ __all__ = [
     "RawDocument",
     "build_rag_chunks",
     "run_rag_pipeline_eval",
+    "ChatMetricEvent",
+    "ChatbotDriftError",
+    "DatasetRow",
+    "MonitorPolicy",
+    "MonitorReport",
+    "monitor_chatbot_health",
+    "run_chatbot_monitor_eval",
 ]
