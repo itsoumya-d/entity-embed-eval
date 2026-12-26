@@ -872,7 +872,17 @@ python3 -m entity_embed_eval.hybrid_rerank_eval && pytest -v tests/test_hybrid_r
 
 Measured with `python3 -m entity_embed_eval.hybrid_rerank_eval` (`top_k=3`, 12 judged queries): dense-only baseline **Recall@3 = `0.9167` / MRR = `0.7639`** -> hybrid RRF + rerank **Recall@3 = `1.0000` / MRR = `1.0000`** in `24.364 ms` (`6/6` tests passing in `0.12 s`). Limits: runs in-memory on deterministic tokenization and `RepresentationEngine` vectors without calling external vector databases or neural cross-encoders.
 
-## 19. License
+## 19. Ecommerce Analytics `dataLayer` Validation Gate (`entity_embed_eval.analytics_datalayer_gate`)
+
+`validate_datalayer_event`, `validate_datalayer_batch`, and `run_analytics_datalayer_eval` verify GA4/GTM ecommerce `dataLayer` payloads across supported event names, explicit consent flags, integer minor-unit totals (`value_cents == sum(price_cents * quantity)`), currency allowlists, item bounds (`MAX_ITEMS_PER_EVENT = 100`), duplicate `transaction_id` deduplication, PII leaks, and unsafe URLs (`javascript:`, `data:`, `<script>`).
+
+```bash
+python3 -m entity_embed_eval.analytics_datalayer_gate --eval && pytest -v tests/test_analytics_datalayer_gate.py
+```
+
+Measured with `python3 -m entity_embed_eval.analytics_datalayer_gate --eval` across 12 cases: event-name-only baseline **`5 / 12` (`0.4167`)** -> `validate_datalayer_event` **`12 / 12` (`1.0000`)** (`7/7` tests passing). Limits: validates structured payloads synchronously in memory with injectable `schema_loader` callbacks rather than listening to live browser `window.dataLayer` tags or GA4 ingestion endpoints.
+
+## 20. License
 
 MIT
 
