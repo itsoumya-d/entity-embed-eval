@@ -891,7 +891,17 @@ python3 -m entity_embed_eval.analytics_datalayer_gate --eval && pytest -v tests/
 
 Measured with `python3 -m entity_embed_eval.analytics_datalayer_gate --eval` across 12 cases: event-name-only baseline **`5 / 12` (`0.4167`)** -> `validate_datalayer_event` **`12 / 12` (`1.0000`)** (`7/7` tests passing). Limits: validates structured payloads synchronously in memory with injectable `schema_loader` callbacks rather than listening to live browser `window.dataLayer` tags or GA4 ingestion endpoints.
 
-## 20. License
+## 20. RAG Document Chunking, PII Redaction & Dedup Pipeline (`entity_embed_eval.rag_chunk_pipeline`)
+
+`build_rag_chunks` and `run_rag_pipeline_eval` validate raw documents, redact emails/phones/SSNs before embedding, split into overlapping word-bounded chunks (guaranteed full source-word coverage), deduplicate by SHA-256 content hash, and forward results to an optional `sink` with coded errors (`EMPTY_INPUT`, `MALFORMED_DOC`, `INVALID_POLICY`, `SINK_FAILED`).
+
+```bash
+python3 -m entity_embed_eval.rag_chunk_pipeline --eval && pytest -v tests/test_rag_chunk_pipeline.py
+```
+
+Measured with `python3 -m entity_embed_eval.rag_chunk_pipeline --eval` across 12 fixed scenarios: raw whitespace-split baseline **`3 / 12` (`0.2500`)** -> `build_rag_chunks` **`12 / 12` (`1.0000`)** (`7/7` tests passing). Limits: uses deterministic word-window chunking and regex PII patterns in memory rather than model-specific BPE tokenizers, NER-based PII detection, or live vector-database ingestion.
+
+## 21. License
 
 MIT
 
