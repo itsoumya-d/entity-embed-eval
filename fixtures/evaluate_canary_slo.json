@@ -1,0 +1,248 @@
+{
+  "unit": "evaluate_canary_slo",
+  "source": "entity_embed_eval/queue_worker.py:evaluate_canary_slo",
+  "cases": [
+    {
+      "name": "promote_healthy_service",
+      "args": [
+        [
+          40,
+          55,
+          62,
+          71,
+          80,
+          95,
+          110,
+          120,
+          140,
+          180
+        ],
+        1,
+        10000,
+        99.9,
+        200.0
+      ],
+      "expected": {
+        "decision": "PROMOTE",
+        "p95_ms": 180.0,
+        "uptime_percent": 99.99,
+        "reasons": []
+      }
+    },
+    {
+      "name": "rollback_p95_only",
+      "args": [
+        [
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120,
+          130,
+          250
+        ],
+        0,
+        5000,
+        99.9,
+        200.0
+      ],
+      "expected": {
+        "decision": "ROLLBACK",
+        "p95_ms": 250.0,
+        "uptime_percent": 100.0,
+        "reasons": [
+          "p95_exceeded"
+        ]
+      }
+    },
+    {
+      "name": "rollback_uptime_only",
+      "args": [
+        [
+          20,
+          30,
+          40,
+          50,
+          60
+        ],
+        2,
+        1000,
+        99.9,
+        200.0
+      ],
+      "expected": {
+        "decision": "ROLLBACK",
+        "p95_ms": 60.0,
+        "uptime_percent": 99.8,
+        "reasons": [
+          "uptime_below_slo"
+        ]
+      }
+    },
+    {
+      "name": "rollback_both_slos",
+      "args": [
+        [
+          100,
+          150,
+          210,
+          300,
+          450
+        ],
+        5,
+        1000,
+        99.9,
+        200.0
+      ],
+      "expected": {
+        "decision": "ROLLBACK",
+        "p95_ms": 450.0,
+        "uptime_percent": 99.5,
+        "reasons": [
+          "p95_exceeded",
+          "uptime_below_slo"
+        ]
+      }
+    },
+    {
+      "name": "promote_custom_relaxed_slo",
+      "args": [
+        [
+          180.5,
+          220.25,
+          240.125,
+          290.75
+        ],
+        10,
+        1000,
+        98.5,
+        300.0
+      ],
+      "expected": {
+        "decision": "PROMOTE",
+        "p95_ms": 290.75,
+        "uptime_percent": 99.0,
+        "reasons": []
+      }
+    },
+    {
+      "name": "promote_single_sample",
+      "args": [
+        [
+          12.345
+        ],
+        0,
+        100,
+        99.0,
+        50.0
+      ],
+      "expected": {
+        "decision": "PROMOTE",
+        "p95_ms": 12.35,
+        "uptime_percent": 100.0,
+        "reasons": []
+      }
+    },
+    {
+      "name": "empty_latencies_rejected",
+      "args": [
+        [],
+        0,
+        100,
+        99.9,
+        200.0
+      ],
+      "error": "QueueProcessingError"
+    },
+    {
+      "name": "zero_total_requests_rejected",
+      "args": [
+        [
+          10,
+          20
+        ],
+        0,
+        0,
+        99.9,
+        200.0
+      ],
+      "error": "QueueProcessingError"
+    },
+    {
+      "name": "limit_exact_slo_boundaries",
+      "args": [
+        [
+          200.0,
+          199.99,
+          100.0,
+          50.0
+        ],
+        1,
+        1000,
+        99.9,
+        200.0
+      ],
+      "expected": {
+        "decision": "PROMOTE",
+        "p95_ms": 200.0,
+        "uptime_percent": 99.9,
+        "reasons": []
+      }
+    },
+    {
+      "name": "negative_latency_rejected",
+      "args": [
+        [
+          10.0,
+          -0.1,
+          30.0
+        ],
+        0,
+        100,
+        99.9,
+        200.0
+      ],
+      "error": "QueueProcessingError"
+    },
+    {
+      "name": "duplicate_latencies_unsorted",
+      "args": [
+        [
+          150.0,
+          150.0,
+          10.0,
+          10.0,
+          150.0,
+          10.0
+        ],
+        0,
+        400,
+        99.9,
+        150.0
+      ],
+      "expected": {
+        "decision": "PROMOTE",
+        "p95_ms": 150.0,
+        "uptime_percent": 100.0,
+        "reasons": []
+      }
+    },
+    {
+      "name": "invalid_errors_exceed_requests",
+      "args": [
+        [
+          50.0,
+          60.0
+        ],
+        101,
+        100,
+        99.9,
+        200.0
+      ],
+      "error": "QueueProcessingError"
+    }
+  ]
+}

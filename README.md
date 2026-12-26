@@ -886,3 +886,12 @@ Measured with `python3 -m entity_embed_eval.analytics_datalayer_gate --eval` acr
 
 MIT
 
+## Native core (Rust)
+
+`rust/evaluate_canary_slo` is the Rust version of `evaluate_canary_slo` in `entity_embed_eval/queue_worker.py`. It evaluates canary rollout health against nearest-rank p95 latency and availability SLOs with typed errors and `#![forbid(unsafe_code)]`.
+
+Why native: It runs with only the Rust standard library without a Python runtime, rejects invalid counts and non-finite inputs explicitly, and turns `i64` arithmetic overflow into a typed error.
+
+Run its tests: `cd rust && cargo test --all`
+
+Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/evaluate_canary_slo.json`, which `scripts/native_fixtures.py` writes by running the original.
