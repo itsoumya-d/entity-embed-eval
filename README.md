@@ -6,6 +6,15 @@
 
 Multimodal entity representation and offline embedding evaluation engine for high-throughput social discussions, community posts, and context-targeted creative ads.
 
+**Measured results (from Section 3 & CI run `51889408999`):**
+- **Precision:** `0.7143` -> **`0.8889`** (`+24.4%` vs uncalibrated baseline)
+- **Accuracy:** `0.7000` -> **`0.9000`** (`+28.6%`)
+- **CI suite:** **`276 passed, 1 skipped`** in `4.89s` (`Python 3.11`), plus Rust native core (`cd rust && cargo test --all`)
+
+```bash
+pip install -e ".[test]" && pytest -v
+```
+
 ---
 
 ## 1. Problem & Motivation
