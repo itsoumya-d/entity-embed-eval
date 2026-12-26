@@ -901,7 +901,17 @@ python3 -m entity_embed_eval.rag_chunk_pipeline --eval && pytest -v tests/test_r
 
 Measured with `python3 -m entity_embed_eval.rag_chunk_pipeline --eval` across 12 fixed scenarios: raw whitespace-split baseline **`3 / 12` (`0.2500`)** -> `build_rag_chunks` **`12 / 12` (`1.0000`)** (`7/7` tests passing). Limits: uses deterministic word-window chunking and regex PII patterns in memory rather than model-specific BPE tokenizers, NER-based PII detection, or live vector-database ingestion.
 
-## 21. License
+## 21. Chatbot Health, Drift & Dataset Hygiene Monitor (`entity_embed_eval.chatbot_drift_monitor`)
+
+`monitor_chatbot_health` and `run_chatbot_monitor_eval` catch silent emitters, stale telemetry, malformed/future/out-of-range readings, bounded queue caps (`max_queue_size`), nearest-rank p95 latency and error-rate SLO breaches, quality drift, and training-dataset hygiene issues (empty text, invalid splits, unverified labels, duplicate prompts, and cross-split leakage), returning actionable `recommended_actions` and wrapping failing `alert_sink` callbacks into `ChatbotDriftError`.
+
+```bash
+python3 -m entity_embed_eval.chatbot_drift_monitor && python3 -m unittest tests/test_chatbot_drift_monitor.py -v
+```
+
+Measured across the 12-case deterministic suite (`run_chatbot_monitor_eval`): naive non-empty-events baseline **`3 / 12`** -> `monitor_chatbot_health` **`12 / 12`** (`7 / 7` tests passing in `0.001 s`). Limits: evaluates in-memory event lists and dataset snapshots with injected `alert_sink` callbacks; does not scrape live Prometheus, Kafka, or ticketing APIs.
+
+## 22. License
 
 MIT
 
