@@ -291,6 +291,15 @@ from .analytics_datalayer_gate import (
     validate_datalayer_batch,
     validate_datalayer_event,
 )
+from .rag_chunk_pipeline import (
+    ChunkPipelineResult,
+    ChunkPolicy,
+    RagChunk,
+    RagPipelineError,
+    RawDocument,
+    build_rag_chunks,
+    run_rag_pipeline_eval,
+)
 
 __all__ = [
     "Entity",
@@ -530,4 +539,11 @@ __all__ = [
     "run_analytics_datalayer_eval",
     "validate_datalayer_batch",
     "validate_datalayer_event",
+    "ChunkPipelineResult",
+    "ChunkPolicy",
+    "RagChunk",
+    "RagPipelineError",
+    "RawDocument",
+    "build_rag_chunks",
+    "run_rag_pipeline_eval",
 ]
