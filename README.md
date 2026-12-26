@@ -862,7 +862,17 @@ python3 -m entity_embed_eval.pareto_eval_gate --eval && pytest -v tests/test_par
 
 Measured with `python3 -m entity_embed_eval.pareto_eval_gate --eval` across 12 fixed scenarios: quality-only baseline **`3 / 12` (`0.2500`)** -> `pareto_eval_gate` **`12 / 12` (`1.0000`)** (`7/7` tests passing). Limits: evaluates aggregated configuration metrics and injected `telemetry_loader` snapshots rather than querying a live telemetry warehouse or running LLM inference inside CI.
 
-## 18. License
+## 18. Hybrid Dense + Lexical Retrieval & Reranking Eval (`entity_embed_eval.hybrid_rerank_eval`)
+
+`hybrid_retrieve_and_rerank`, `retrieve_dense`, and `evaluate_retrieval_suite` fuse `RepresentationEngine` dense cosine retrieval with stdlib BM25 lexical scoring via Reciprocal Rank Fusion (RRF), apply deterministic token-overlap reranking (with optional `rerank_loader` hook), and measure **Recall@k** and **MRR** on a fixed 12-query judged evaluation set.
+
+```bash
+python3 -m entity_embed_eval.hybrid_rerank_eval && pytest -v tests/test_hybrid_rerank_eval.py
+```
+
+Measured with `python3 -m entity_embed_eval.hybrid_rerank_eval` (`top_k=3`, 12 judged queries): dense-only baseline **Recall@3 = `0.9167` / MRR = `0.7639`** -> hybrid RRF + rerank **Recall@3 = `1.0000` / MRR = `1.0000`** in `24.364 ms` (`6/6` tests passing in `0.12 s`). Limits: runs in-memory on deterministic tokenization and `RepresentationEngine` vectors without calling external vector databases or neural cross-encoders.
+
+## 19. License
 
 MIT
 
