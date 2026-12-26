@@ -281,6 +281,16 @@ from .hybrid_rerank_eval import (
     hybrid_retrieve_and_rerank,
     retrieve_dense,
 )
+from .analytics_datalayer_gate import (
+    AnalyticsGateError,
+    AnalyticsValidationReport,
+    BatchValidationSummary,
+    DataLayerPolicy,
+    MAX_ITEMS_PER_EVENT,
+    run_analytics_datalayer_eval,
+    validate_datalayer_batch,
+    validate_datalayer_event,
+)
 
 __all__ = [
     "Entity",
@@ -512,4 +522,12 @@ __all__ = [
     "evaluate_retrieval_suite",
     "hybrid_retrieve_and_rerank",
     "retrieve_dense",
+    "AnalyticsGateError",
+    "AnalyticsValidationReport",
+    "BatchValidationSummary",
+    "DataLayerPolicy",
+    "MAX_ITEMS_PER_EVENT",
+    "run_analytics_datalayer_eval",
+    "validate_datalayer_batch",
+    "validate_datalayer_event",
 ]
