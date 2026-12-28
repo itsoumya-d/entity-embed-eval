@@ -916,7 +916,17 @@ Measured across the 12-case deterministic suite (`run_chatbot_monitor_eval`): na
 Together, `entity-embed-eval` (`RepresentationEngine`) and `gcp-workspace-identity-governor` (`python3 -m governor.ml_cicd_gate <manifest.json>`) block embedding evaluation pipelines that fail IAM least-privilege, pinning, or IaC controls before vectors are computed (`0/2` violating pipelines blocked un-gated -> `2/2` blocked across the 4-pipeline fixture).
 Run end-to-end: `python3 integrations/gcp-workspace-identity-governor/example.py` (`pytest -v tests/test_gcp_workspace_identity_governor_integration.py`).
 
-## 23. License
+## 23. Paired-Bootstrap Experiment Gate (`entity_embed_eval.experiment_gate`)
+
+`evaluate_experiment_change` and `evaluate_experiment_from_loaders` compare multi-trial baseline vs candidate agent evaluation scores with fixed-seed paired bootstrap confidence intervals, one-sided significance (`alpha`), per-task regression caps, and trial-variance (`max_trial_std`) stability checks — zero external dependencies.
+
+```bash
+python3 -m entity_embed_eval.experiment_gate && python3 -m unittest tests/test_experiment_gate.py -v
+```
+
+Measured across the 12-case fixed suite (`run_experiment_gate_eval`): naive mean-delta (`mean(cand) > mean(base)`) **`6 / 12`** -> `evaluate_experiment_change` **`12 / 12`** (`7 / 7` tests passing in `0.024s`). Limits: operates on scalar per-trial scores in memory; does not execute live model calls or adjust for multiple-hypothesis testing across simultaneous candidate sweeps.
+
+## 24. License
 
 MIT
 
