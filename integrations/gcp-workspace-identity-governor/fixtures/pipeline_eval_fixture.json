@@ -1,0 +1,109 @@
+{
+  "workloads": [
+    {
+      "pipeline_id": "embed-pipe-001",
+      "entity_a": {
+        "id": "doc-1",
+        "entity_type": "post",
+        "text": "kubernetes cluster microservices deployment monitoring pipeline"
+      },
+      "entity_b": {
+        "id": "doc-2",
+        "entity_type": "post",
+        "text": "cloud devops kubernetes streaming cluster monitoring"
+      },
+      "governor_decision": {
+        "pipeline_id": "embed-pipe-001",
+        "cloud": "gcp",
+        "decision": "APPROVE",
+        "exit_code": 0,
+        "passed_controls": 7,
+        "total_controls": 7,
+        "findings": []
+      }
+    },
+    {
+      "pipeline_id": "embed-pipe-002",
+      "entity_a": {
+        "id": "doc-3",
+        "entity_type": "post",
+        "text": "sourdough bread starter fermentation flour baking"
+      },
+      "entity_b": {
+        "id": "doc-4",
+        "entity_type": "post",
+        "text": "kubernetes cluster microservices deployment monitoring"
+      },
+      "governor_decision": {
+        "pipeline_id": "embed-pipe-002",
+        "cloud": "gcp",
+        "decision": "APPROVE",
+        "exit_code": 0,
+        "passed_controls": 7,
+        "total_controls": 7,
+        "findings": []
+      }
+    },
+    {
+      "pipeline_id": "embed-pipe-003",
+      "entity_a": {
+        "id": "doc-5",
+        "entity_type": "post",
+        "text": "retirement ETF portfolio bonds yield liquidity"
+      },
+      "entity_b": {
+        "id": "doc-6",
+        "entity_type": "post",
+        "text": "investing savings ETF portfolio funds"
+      },
+      "governor_decision": {
+        "pipeline_id": "embed-pipe-003",
+        "cloud": "gcp",
+        "decision": "BLOCK",
+        "exit_code": 1,
+        "passed_controls": 5,
+        "total_controls": 7,
+        "findings": [
+          {
+            "control_id": "least_privilege_iam",
+            "detail": "Missing or overprivileged IAM roles: ['roles/owner'].",
+            "next_step": "Replace wildcard/admin/owner/editor bindings with scoped read or workload roles."
+          },
+          {
+            "control_id": "reproducibility_pinning",
+            "detail": "Unpinned image_ref 'gcr.io/org/trainer:latest' or invalid dataset_sha256.",
+            "next_step": "Pin trainer image by @sha256:<64 hex> and supply a 64-hex dataset SHA-256 digest."
+          }
+        ]
+      }
+    },
+    {
+      "pipeline_id": "embed-pipe-004",
+      "entity_a": {
+        "id": "doc-7",
+        "entity_type": "post",
+        "text": "marathon running pacing nutrition gel training"
+      },
+      "entity_b": {
+        "id": "doc-8",
+        "entity_type": "post",
+        "text": "marathon training nutrition plan"
+      },
+      "governor_decision": {
+        "pipeline_id": "embed-pipe-004",
+        "cloud": "aws",
+        "decision": "BLOCK",
+        "exit_code": 1,
+        "passed_controls": 6,
+        "total_controls": 7,
+        "findings": [
+          {
+            "control_id": "iac_managed_infra",
+            "detail": "Pipeline infrastructure is not marked iac_managed=True.",
+            "next_step": "Provision compute, IAM, and serving resources via Terraform/Pulumi/CDK before rollout."
+          }
+        ]
+      }
+    }
+  ]
+}

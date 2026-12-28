@@ -911,7 +911,12 @@ python3 -m entity_embed_eval.chatbot_drift_monitor && python3 -m unittest tests/
 
 Measured across the 12-case deterministic suite (`run_chatbot_monitor_eval`): naive non-empty-events baseline **`3 / 12`** -> `monitor_chatbot_health` **`12 / 12`** (`7 / 7` tests passing in `0.001 s`). Limits: evaluates in-memory event lists and dataset snapshots with injected `alert_sink` callbacks; does not scrape live Prometheus, Kafka, or ticketing APIs.
 
-## 22. License
+## 22. Integration: `entity-embed-eval` + `gcp-workspace-identity-governor`
+
+Together, `entity-embed-eval` (`RepresentationEngine`) and `gcp-workspace-identity-governor` (`python3 -m governor.ml_cicd_gate <manifest.json>`) block embedding evaluation pipelines that fail IAM least-privilege, pinning, or IaC controls before vectors are computed (`0/2` violating pipelines blocked un-gated -> `2/2` blocked across the 4-pipeline fixture).
+Run end-to-end: `python3 integrations/gcp-workspace-identity-governor/example.py` (`pytest -v tests/test_gcp_workspace_identity_governor_integration.py`).
+
+## 23. License
 
 MIT
 
