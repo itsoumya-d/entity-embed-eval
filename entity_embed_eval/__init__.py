@@ -59,6 +59,14 @@ from .support_telemetry import (
     TelemetryMonitoringError,
 )
 from .watch import check_source_freshness, load_watch_settings
+from .experiment_gate import (
+    ExperimentGateError,
+    ExperimentPolicy,
+    ExperimentVerdict,
+    evaluate_experiment_change,
+    evaluate_experiment_from_loaders,
+    run_experiment_gate_eval,
+)
 from .model_selector import (
     CandidateEvaluation,
     CandidateSpec,
@@ -562,4 +570,10 @@ __all__ = [
     "MonitorReport",
     "monitor_chatbot_health",
     "run_chatbot_monitor_eval",
+    "ExperimentGateError",
+    "ExperimentPolicy",
+    "ExperimentVerdict",
+    "evaluate_experiment_change",
+    "evaluate_experiment_from_loaders",
+    "run_experiment_gate_eval",
 ]
