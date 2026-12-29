@@ -1,0 +1,100 @@
+{
+  "records": [
+    {
+      "id": "sens-01",
+      "device_id": "tactile-pad-a1",
+      "text": "calibrated tactile pressure sensor array gripper contact force nominal reading stable",
+      "tags": ["tactile", "pressure", "gripper"],
+      "telemetry_payload": {"quality_score": 96.0, "frozen": false, "device_id": "tactile-pad-a1"}
+    },
+    {
+      "id": "sens-02",
+      "device_id": "tactile-pad-b2",
+      "text": "calibrated tactile pressure sensor array gripper contact force frozen flatline corrupt reading",
+      "tags": ["tactile", "pressure", "gripper"],
+      "telemetry_payload": {"quality_score": 42.0, "frozen": true, "device_id": "tactile-pad-b2"}
+    },
+    {
+      "id": "sens-03",
+      "device_id": "tactile-pad-c3",
+      "text": "thermal actuator motor winding temperature steady operating envelope monitoring",
+      "tags": ["thermal", "actuator", "temperature"],
+      "telemetry_payload": {"quality_score": 94.0, "frozen": false, "device_id": "tactile-pad-c3"}
+    },
+    {
+      "id": "sens-04",
+      "device_id": "tactile-pad-d4",
+      "text": "thermal actuator motor winding temperature spike stale corrupt drift alarm",
+      "tags": ["thermal", "actuator", "temperature"],
+      "telemetry_payload": {"quality_score": 38.0, "frozen": true, "device_id": "tactile-pad-d4"}
+    },
+    {
+      "id": "sens-05",
+      "device_id": "imu-arm-01",
+      "text": "inertial accelerometer vibration axis calibration clean harmonic spectrum",
+      "tags": ["vibration", "accelerometer", "imu"],
+      "telemetry_payload": {"quality_score": 95.0, "frozen": false, "device_id": "imu-arm-01"}
+    },
+    {
+      "id": "sens-06",
+      "device_id": "imu-arm-02",
+      "text": "inertial accelerometer vibration axis calibration flatline stale sensor dropout",
+      "tags": ["vibration", "accelerometer", "imu"],
+      "telemetry_payload": {"quality_score": 45.0, "frozen": true, "device_id": "imu-arm-02"}
+    },
+    {
+      "id": "sens-07",
+      "device_id": "plc-bus-01",
+      "text": "edge gateway streaming pipeline kafka telemetry latency nominal throughput",
+      "tags": ["gateway", "pipeline", "kafka"],
+      "telemetry_payload": {"quality_score": 92.0, "frozen": false, "device_id": "plc-bus-01"}
+    },
+    {
+      "id": "sens-08",
+      "device_id": "plc-bus-02",
+      "text": "edge gateway streaming pipeline kafka telemetry stalled packet loss stale",
+      "tags": ["gateway", "pipeline", "kafka"],
+      "telemetry_payload": {"quality_score": 35.0, "frozen": true, "device_id": "plc-bus-02"}
+    },
+    {
+      "id": "sens-09",
+      "device_id": "force-cell-01",
+      "text": "load cell shear force torque feedback robot wrist verified baseline",
+      "tags": ["torque", "shear", "robot"],
+      "telemetry_payload": {"quality_score": 97.0, "frozen": false, "device_id": "force-cell-01"}
+    },
+    {
+      "id": "sens-10",
+      "device_id": "force-cell-02",
+      "text": "load cell shear force torque feedback robot wrist chattering corrupted reading",
+      "tags": ["torque", "shear", "robot"],
+      "telemetry_payload": {"quality_score": 40.0, "frozen": true, "device_id": "force-cell-02"}
+    },
+    {
+      "id": "sens-11",
+      "device_id": "power-rail-01",
+      "text": "power rail voltage current draw inverter bus nominal efficiency",
+      "tags": ["voltage", "current", "inverter"],
+      "telemetry_payload": {"quality_score": 93.0, "frozen": false, "device_id": "power-rail-01"}
+    },
+    {
+      "id": "sens-12",
+      "device_id": "power-rail-02",
+      "text": "power rail voltage current draw inverter bus out of range fault",
+      "tags": ["voltage", "current", "inverter"],
+      "telemetry_payload": {"quality_score": 30.0, "frozen": true, "device_id": "power-rail-02"}
+    }
+  ],
+  "queries": [
+    {"query": "tactile pressure sensor gripper contact force", "relevant_ids": ["sens-01"]},
+    {"query": "thermal actuator motor winding temperature", "relevant_ids": ["sens-03"]},
+    {"query": "inertial accelerometer vibration calibration", "relevant_ids": ["sens-05"]},
+    {"query": "edge gateway streaming pipeline kafka telemetry", "relevant_ids": ["sens-07"]},
+    {"query": "load cell shear force torque robot wrist", "relevant_ids": ["sens-09"]},
+    {"query": "power rail voltage current inverter bus", "relevant_ids": ["sens-11"]},
+    {"query": "calibrated tactile gripper nominal", "relevant_ids": ["sens-01"]},
+    {"query": "steady thermal winding envelope", "relevant_ids": ["sens-03"]},
+    {"query": "clean harmonic accelerometer spectrum", "relevant_ids": ["sens-05"]},
+    {"query": "verified shear torque baseline", "relevant_ids": ["sens-09"]}
+  ]
+}
