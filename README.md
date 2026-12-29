@@ -956,3 +956,11 @@ Why native: It runs with only the Rust standard library without a Python runtime
 Run its tests: `cd rust && cargo test --all`
 
 Parity: the Rust code and the original give the same answer on all 12 cases of `fixtures/evaluate_canary_slo.json`, which `scripts/native_fixtures.py` writes by running the original.
+
+## Integration with `industrial-telemetry-sentinel`
+
+`integrations/industrial-telemetry-sentinel/` invokes `industrial-telemetry-sentinel`'s public CLI (`python3 -m telemetry_sentinel.cli verify --input <file>`) before indexing device/sensor records in `entity-embed-eval` (`RepresentationEngine`), gating frozen or low-quality telemetry out of retrieval while preserving `rows_in == rows_indexed + rows_gated + rows_rejected`.
+
+Run the end-to-end fixture example and integration tests: `python3 integrations/industrial-telemetry-sentinel/example.py && pytest -v tests/test_telemetry_sentinel_integration.py`
+
+Measured on the 12-record / 10-query fixture (`tests/fixtures/industrial_telemetry_sentinel_batch.json`): ungated baseline `Recall@1 = 0.7` -> telemetry-gated `Recall@1 = 1.0` (`rows_in: 12`, `rows_indexed: 6`, `rows_gated: 6`, `rows_rejected: 0`, `9.028 ms`, `7/7` tests passing). Limits: calls the sibling repo via subprocess with an injected fallback runner in standalone CI; does not connect to live PLC/SCADA historians.
