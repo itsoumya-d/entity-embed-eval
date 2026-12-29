@@ -4,15 +4,22 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-Multimodal entity representation and offline embedding evaluation engine for high-throughput social discussions, community posts, and context-targeted creative ads.
+**What it does:** Deterministic multimodal entity embedding, tanh-calibrated cosine scoring, and offline relevance evaluation engine (CLI, FastAPI service, and Rust native canary SLO evaluator `rust/evaluate_canary_slo`) for social discussions, community posts, and context-targeted creative ads.
 
-**Measured results (from Section 3 & CI run `51889408999`):**
+**Numbers it moves (Section 3 benchmark & CI run [`52408362139`](https://github.com/itsoumya-d/entity-embed-eval/actions/runs/52408362139)):**
 - **Precision:** `0.7143` -> **`0.8889`** (`+24.4%` vs uncalibrated baseline)
 - **Accuracy:** `0.7000` -> **`0.9000`** (`+28.6%`)
-- **CI suite:** **`276 passed, 1 skipped`** in `4.89s` (`Python 3.11`), plus Rust native core (`cd rust && cargo test --all`)
+- **F1 Score:** `0.8333` -> **`0.8889`** (`+6.7%`)
+- **Mean Negative Similarity:** `0.3810` -> **`0.1872`** (`-0.1938` false-positive separation)
+- **Verified suites:** **`302 passed, 1 skipped`** in `4.41s` (`Python 3.11`, CI `52408362139`) + **`8 passed`** in Rust (`rust/evaluate_canary_slo`)
+
+**How to run it:**
 
 ```bash
-pip install -e ".[test]" && pytest -v
+pip install -e ".[test]"
+pytest -v
+entity-embed-eval --help
+(cd rust && cargo test --all)
 ```
 
 ---
