@@ -933,7 +933,17 @@ python3 -m entity_embed_eval.experiment_gate && python3 -m unittest tests/test_e
 
 Measured across the 12-case fixed suite (`run_experiment_gate_eval`): naive mean-delta (`mean(cand) > mean(base)`) **`6 / 12`** -> `evaluate_experiment_change` **`12 / 12`** (`7 / 7` tests passing in `0.024s`). Limits: operates on scalar per-trial scores in memory; does not execute live model calls or adjust for multiple-hypothesis testing across simultaneous candidate sweeps.
 
-## 24. License
+## 24. Trajectory Inspection & Cross-Condition Comparison (`entity_embed_eval.trajectory_compare`)
+
+`compare_trajectory_conditions`, `load_trajectories_jsonl`, and `run_trajectory_compare_eval` inspect collections of agent trajectories across two models or experimental conditions, separating genuine model failures from evaluation-harness artefacts (`timeout`, `tool_crash`, `truncated`, `harness_error`, `invalid_json`), computing raw vs artefact-adjusted pass rates, paired task outcome buckets (`both_passed`, `baseline_only`, `candidate_only`, `both_failed`, `artefact_masked`), latency p95, mean steps/tool calls, and a deterministic order-invariant SHA-256 `manifest_digest`.
+
+```bash
+python3 -m entity_embed_eval.trajectory_compare && python3 -m unittest tests/test_trajectory_compare.py -v
+```
+
+Measured across the 12-case deterministic suite (`run_trajectory_compare_eval`): naive raw pass-rate delta (`raw_delta > 0`) **`9 / 12`** -> artefact-aware paired comparison **`12 / 12`** (`7 / 7` tests passing in `0.003s`). Limits: operates on structured `TrajectoryRecord` entries or JSONL snapshots in memory; does not invoke live model APIs or execute agent sandboxes.
+
+## 25. License
 
 MIT
 

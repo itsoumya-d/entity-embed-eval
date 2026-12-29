@@ -67,6 +67,17 @@ from .experiment_gate import (
     evaluate_experiment_from_loaders,
     run_experiment_gate_eval,
 )
+from .trajectory_compare import (
+    ConditionSummary,
+    PairedOutcomeSummary,
+    TrajectoryCompareError,
+    TrajectoryComparisonReport,
+    TrajectoryPolicy,
+    TrajectoryRecord,
+    compare_trajectory_conditions,
+    load_trajectories_jsonl,
+    run_trajectory_compare_eval,
+)
 from .model_selector import (
     CandidateEvaluation,
     CandidateSpec,
@@ -576,4 +587,13 @@ __all__ = [
     "evaluate_experiment_change",
     "evaluate_experiment_from_loaders",
     "run_experiment_gate_eval",
+    "ConditionSummary",
+    "PairedOutcomeSummary",
+    "TrajectoryCompareError",
+    "TrajectoryComparisonReport",
+    "TrajectoryPolicy",
+    "TrajectoryRecord",
+    "compare_trajectory_conditions",
+    "load_trajectories_jsonl",
+    "run_trajectory_compare_eval",
 ]
