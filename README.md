@@ -975,3 +975,17 @@ python3 -m entity_embed_eval.model_release_gate --eval && pytest -v tests/test_m
 ```
 
 Measured on the fixed 12-case suite (`8` unsafe, `4` valid): accuracy-only baseline (`candidate_f1 < baseline_f1`) blocks **`2 / 8`** -> `evaluate_model_release` blocks **`8 / 8`** and approves **`4 / 4`** (`6 / 6` tests passing; exit `0` approve, `1` block, `2` invalid/error). Limits: evaluates declarative release manifests and injected `metric_loader` callbacks locally without connecting to live model registries, feature stores, or serving clusters.
+
+## 27. Cross-Domain Slice Generalization Audit (`entity_embed_eval.slice_generalization`)
+
+After this, ML engineers can audit whether `RepresentationEngine` generalizes from in-domain slices to held-out out-of-domain (OOD) slices using per-slice `Recall@k`, `MRR`, worst-slice score, and `in_domain - ood` generalization gap with one command:
+
+```bash
+python3 -m entity_embed_eval.slice_generalization --compare --k 1 && pytest -v tests/test_slice_generalization.py
+```
+
+Measured on the built-in 12-document / 16-query judged set (`gaming`, `cloud` in-domain; `robotics`, `astronomy` held-out OOD, `dim=64`, `k=1`):
+- **Uncalibrated baseline (`calibrated=False`):** `in_domain Recall@1 = 0.875` (`MRR = 0.9167`), `ood Recall@1 = 1.0` (`MRR = 1.0`), `recall_gap = -0.125`, worst slice `gaming` (`0.75`).
+- **Calibrated (`calibrated=True`):** `in_domain Recall@1 = 0.875` (`MRR = 0.9375`, `gaming` `0.75 -> 1.0`), `ood Recall@1 = 0.75` (`MRR = 0.8229`), `recall_gap = +0.125` (`+0.250` shift), flagging `qa1` (`astronomy`) and `qr2` (`robotics`) where reserving 24 topic dimensions shrinks the token-hash space from 64 to 40 dimensions.
+
+Limits: evaluates CPU `RepresentationEngine` embeddings over local JSON fixtures (`--dataset <path>`); does not load GPU neural checkpoints or run distributed multi-node training.
