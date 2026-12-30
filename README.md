@@ -989,3 +989,13 @@ Measured on the built-in 12-document / 16-query judged set (`gaming`, `cloud` in
 - **Calibrated (`calibrated=True`):** `in_domain Recall@1 = 0.875` (`MRR = 0.9375`, `gaming` `0.75 -> 1.0`), `ood Recall@1 = 0.75` (`MRR = 0.8229`), `recall_gap = +0.125` (`+0.250` shift), flagging `qa1` (`astronomy`) and `qr2` (`robotics`) where reserving 24 topic dimensions shrinks the token-hash space from 64 to 40 dimensions.
 
 Limits: evaluates CPU `RepresentationEngine` embeddings over local JSON fixtures (`--dataset <path>`); does not load GPU neural checkpoints or run distributed multi-node training.
+
+## 28. Multi-Domain AI Deployment ROI Evaluator (`entity_embed_eval.deployment_roi_evaluator`)
+
+After this, engineers and executives can tie offline model `F1` lift directly to exact integer-cent monthly/annual EBITDA impact and payback months across multiple business domains using one command:
+
+```bash
+python3 -m entity_embed_eval.deployment_roi_evaluator --eval && pytest -v tests/test_deployment_roi_evaluator.py
+```
+
+Measured on the fixed 12-case suite (`4` shippable, `8` blocked by negative ROI, low lift, or >12-month payback): lift-only baseline (`eval_f1_after - eval_f1_before >= 0.05`) classifies **`6 / 12`** cases correctly -> `evaluate_deployment_portfolio` classifies **`12 / 12`** (`7 / 7` tests passing, zero new dependencies, exit `0` approved / `1` held). Limits: evaluates declarative JSON cost/benefit snapshots offline; does not pull live billing APIs or ERP ledgers.
