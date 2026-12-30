@@ -6,12 +6,13 @@
 
 **What it does:** Deterministic multimodal entity embedding, tanh-calibrated cosine scoring, and offline relevance evaluation engine (CLI, FastAPI service, and Rust native canary SLO evaluator `rust/evaluate_canary_slo`) for social discussions, community posts, and context-targeted creative ads.
 
-**Numbers it moves (Section 3 benchmark & CI run [`52408362139`](https://github.com/itsoumya-d/entity-embed-eval/actions/runs/52408362139)):**
+**Numbers it moves (Section 3 benchmark & CI run [`52674143006`](https://github.com/itsoumya-d/entity-embed-eval/actions/runs/52674143006)):**
 - **Precision:** `0.7143` -> **`0.8889`** (`+24.4%` vs uncalibrated baseline)
 - **Accuracy:** `0.7000` -> **`0.9000`** (`+28.6%`)
 - **F1 Score:** `0.8333` -> **`0.8889`** (`+6.7%`)
 - **Mean Negative Similarity:** `0.3810` -> **`0.1872`** (`-0.1938` false-positive separation)
-- **Verified suites:** **`302 passed, 1 skipped`** in `4.41s` (`Python 3.11`, CI `52408362139`) + **`8 passed`** in Rust (`rust/evaluate_canary_slo`)
+- **Model release gate:** `2/8` -> **`8/8`** unsafe releases blocked (`4/4` valid approved, `model_release_gate.py`)
+- **Verified suites:** **`322 passed, 1 skipped`** in `5.55s` (`Python 3.11`, CI `52674143006`) + **`8 passed`** in Rust (`rust/evaluate_canary_slo`)
 
 **How to run it:**
 
