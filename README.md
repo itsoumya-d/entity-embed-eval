@@ -964,3 +964,13 @@ Parity: the Rust code and the original give the same answer on all 12 cases of `
 Run the end-to-end fixture example and integration tests: `python3 integrations/industrial-telemetry-sentinel/example.py && pytest -v tests/test_telemetry_sentinel_integration.py`
 
 Measured on the 12-record / 10-query fixture (`tests/fixtures/industrial_telemetry_sentinel_batch.json`): ungated baseline `Recall@1 = 0.7` -> telemetry-gated `Recall@1 = 1.0` (`rows_in: 12`, `rows_indexed: 6`, `rows_gated: 6`, `rows_rejected: 0`, `9.028 ms`, `7/7` tests passing). Limits: calls the sibling repo via subprocess with an injected fallback runner in standalone CI; does not connect to live PLC/SCADA historians.
+
+## 26. Model Deployment, Latency & Provenance Release Gate (`entity_embed_eval.model_release_gate`)
+
+After this, ML engineers can validate candidate model releases across artifact/dataset SHA-256 provenance, F1 regression floors, p95 latency optimization ceilings, null/duplicate preprocessing hygiene, and required feature-schema coverage with one command:
+
+```bash
+python3 -m entity_embed_eval.model_release_gate --eval && pytest -v tests/test_model_release_gate.py
+```
+
+Measured on the fixed 12-case suite (`8` unsafe, `4` valid): accuracy-only baseline (`candidate_f1 < baseline_f1`) blocks **`2 / 8`** -> `evaluate_model_release` blocks **`8 / 8`** and approves **`4 / 4`** (`6 / 6` tests passing; exit `0` approve, `1` block, `2` invalid/error). Limits: evaluates declarative release manifests and injected `metric_loader` callbacks locally without connecting to live model registries, feature stores, or serving clusters.
