@@ -999,3 +999,7 @@ python3 -m entity_embed_eval.deployment_roi_evaluator --eval && pytest -v tests/
 ```
 
 Measured on the fixed 12-case suite (`4` shippable, `8` blocked by negative ROI, low lift, or >12-month payback): lift-only baseline (`eval_f1_after - eval_f1_before >= 0.05`) classifies **`6 / 12`** cases correctly -> `evaluate_deployment_portfolio` classifies **`12 / 12`** (`7 / 7` tests passing, zero new dependencies, exit `0` approved / `1` held). Limits: evaluates declarative JSON cost/benefit snapshots offline; does not pull live billing APIs or ERP ledgers.
+
+## 29. `intercoll-repayment-ops` Integration
+
+Connects `entity-embed-eval` character-trigram similarity resolution to `intercoll-repayment-ops` via its public HTTP API (`GET /health`, `GET /api/accounts`, `GET /api/audit`) to flag duplicate/typoed names and active `BreathingSpace` / `FinancialHardship` holds before outreach. Run: `python3 integrations/intercoll-repayment-ops/example.py` (`4/8` exact baseline -> `8/8` trigram + governance adapter on `fixtures/eval_cases.json`).

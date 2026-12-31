@@ -1,0 +1,50 @@
+[
+  {
+    "id": "exact_clear",
+    "query_name": "A. Taylor",
+    "expected_account_id": "DM-1042",
+    "expected_hold": false
+  },
+  {
+    "id": "alias_taylor_punctuation",
+    "query_name": "A Taylor.",
+    "expected_account_id": "DM-1042",
+    "expected_hold": false
+  },
+  {
+    "id": "typo_hardship_account",
+    "query_name": "M. Sngh",
+    "expected_account_id": "DM-2087",
+    "expected_hold": true
+  },
+  {
+    "id": "exact_breathing_space",
+    "query_name": "J. Walker",
+    "expected_account_id": "DM-3311",
+    "expected_hold": true
+  },
+  {
+    "id": "alias_walker_spaced",
+    "query_name": "J  Walker",
+    "expected_account_id": "DM-3311",
+    "expected_hold": true
+  },
+  {
+    "id": "typo_walker",
+    "query_name": "J. Walkr",
+    "expected_account_id": "DM-3311",
+    "expected_hold": true
+  },
+  {
+    "id": "unrelated_entity",
+    "query_name": "Z. Patel",
+    "expected_account_id": null,
+    "expected_hold": false
+  },
+  {
+    "id": "empty_query",
+    "query_name": "",
+    "expected_account_id": null,
+    "expected_hold": false
+  }
+]
